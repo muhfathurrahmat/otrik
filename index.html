@@ -1,0 +1,3085 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O-Trik (Ondekiken Elektrik) — Platform Belajar Dasar Listrik</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Nunito"', 'sans-serif'],
+          },
+          colors: {
+            void: '#0C0D14',
+            surface: '#151726',
+            surfaceHover: '#1E2136',
+            surfaceElevated: '#23263D',
+            limeNeon: '#A3FF12',
+            limeHover: '#B8FF47',
+            violetPromo: '#6C3CE9',
+            violetDeep: '#4B22C5',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #0C0D14;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0C0D14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #282C47;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A3FF12;
+    }
+
+    /* Bento Card Hover Animation */
+    .bento-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(163, 255, 18, 0.35);
+    }
+
+    /* Lime Neon Button */
+    .btn-lime {
+      background-color: #A3FF12;
+      color: #0C0D14;
+      font-weight: 800;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 16px rgba(163, 255, 18, 0.25);
+    }
+    .btn-lime:hover {
+      background-color: #B6FF42;
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 6px 22px rgba(163, 255, 18, 0.45);
+    }
+    .btn-lime:active {
+      transform: scale(0.98);
+    }
+
+    /* Lightning & Entrance Animations */
+    @keyframes boltStrike {
+      0% { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+      45% { opacity: 1; transform: scale(1.15) rotate(4deg); }
+      70% { transform: scale(0.95) rotate(-2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-bolt-strike {
+      animation: boltStrike 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-float {
+      animation: floatSlow 3.2s infinite ease-in-out;
+    }
+    .animate-enter {
+      animation: slideUpFade 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Exam Lockdown Protection */
+    .exam-lock-active {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-void text-slate-100 font-sans antialiased selection:bg-limeNeon selection:text-void">
+
+  <!-- ==================== 1. AUTHENTICATION VIEW (LOGIN & REGISTER) ==================== -->
+  <div id="auth-view" class="min-h-screen flex flex-col lg:flex-row relative overflow-hidden">
+    <!-- Ambient Background Orbs -->
+    <div class="pointer-events-none absolute -top-32 -left-32 w-96 h-96 rounded-full bg-violetPromo/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-[30rem] h-[30rem] rounded-full bg-limeNeon/10 blur-3xl"></div>
+
+    <!-- Left Branding Showcase -->
+    <div class="lg:w-1/2 p-6 sm:p-10 lg:p-14 flex flex-col justify-between relative z-10 border-b lg:border-b-0 lg:border-r border-white/5 bg-gradient-to-br from-[#111322] via-[#0C0D14] to-[#141729]">
+      <div class="flex items-center gap-3">
+        <!-- Brand Logo SVG -->
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-limeNeon to-emerald-400 flex items-center justify-center shadow-lg shadow-limeNeon/25">
+          <svg class="w-7 h-7 text-void" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-black text-2xl tracking-tight text-white">O-TRIK</span>
+          <span class="block text-xs font-bold tracking-widest uppercase text-limeNeon">Ondekiken Elektrik</span>
+        </div>
+      </div>
+
+      <div class="my-8 lg:my-0 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-white/10 text-xs font-bold text-limeNeon">
+          <span class="w-2 h-2 rounded-full bg-limeNeon animate-ping"></span>
+          Platform Pembelajaran Dasar Listrik & Elektronika SMK/SMA
+        </div>
+        <h1 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl leading-tight text-white">
+          Jelajahi Dunia <span class="text-transparent bg-clip-text bg-gradient-to-r from-limeNeon via-emerald-300 to-cyan-300">Kelistrikan</span> Secara Interaktif!
+        </h1>
+        <p class="text-slate-400 text-sm sm:text-base max-w-xl leading-relaxed">
+          Pelajari konsep arus, tegangan, hukum Ohm & Kirchhoff, jalankan laboratorium virtual PhET Colorado langsung di browser, kerjakan tugas, dan ikuti ujian evaluasi terpadu dalam satu platform modern.
+        </p>
+
+        <!-- Preview Feature Bento Pills -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 max-w-xl">
+          <div class="bg-surface/90 border border-white/10 rounded-2xl p-3.5">
+            <div class="text-limeNeon font-display font-black text-lg">6 Modul</div>
+            <div class="text-xs text-slate-400">Materi & Kalkulator</div>
+          </div>
+          <div class="bg-surface/90 border border-white/10 rounded-2xl p-3.5">
+            <div class="text-cyan-400 font-display font-black text-lg">8 Lab PhET</div>
+            <div class="text-xs text-slate-400">Simulasi Rangkaian</div>
+          </div>
+          <div class="bg-surface/90 border border-white/10 rounded-2xl p-3.5 col-span-2 sm:col-span-1">
+            <div class="text-purple-400 font-display font-black text-lg">Exam Guard</div>
+            <div class="text-xs text-slate-400">Ujian Anti-Curang</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-white/5">
+        <span>© 2026 O-Trik (Ondekiken Elektrik)</span>
+        <span>Admin Utama: Muh. Fathur Rahmat, S.Pd. Gr.</span>
+      </div>
+    </div>
+
+    <!-- Right Login / Register Form Panel -->
+    <div class="lg:w-1/2 p-6 sm:p-10 lg:p-14 flex items-center justify-center relative z-10">
+      <div class="w-full max-w-md bg-surface border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <!-- Tab Switcher -->
+        <div class="grid grid-cols-2 gap-2 p-1.5 bg-void rounded-2xl mb-6 border border-white/5">
+          <button id="tab-login-btn" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl text-sm font-extrabold transition bg-surfaceElevated text-limeNeon shadow cursor-pointer">
+            Masuk Akun
+          </button>
+          <button id="tab-register-btn" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-sm font-bold transition text-slate-400 hover:text-white cursor-pointer">
+            Daftar Baru
+          </button>
+        </div>
+
+        <!-- Alert Message inside Auth -->
+        <div id="auth-feedback" class="hidden mb-4 p-3.5 rounded-2xl text-xs font-bold leading-relaxed"></div>
+
+        <!-- LOGIN FORM (NO DEMO BUTTONS) -->
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Pilih Peran Masuk</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="loginRole" value="siswa" checked class="peer hidden">
+                <div class="p-3 rounded-2xl bg-void border border-white/10 peer-checked:border-limeNeon peer-checked:bg-limeNeon/10 transition flex items-center gap-2.5">
+                  <span class="text-xl">🎓</span>
+                  <div>
+                    <div class="text-sm font-extrabold text-white">Siswa</div>
+                    <div class="text-[11px] text-slate-400">Belajar & Ujian</div>
+                  </div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="loginRole" value="guru" class="peer hidden">
+                <div class="p-3 rounded-2xl bg-void border border-white/10 peer-checked:border-limeNeon peer-checked:bg-limeNeon/10 transition flex items-center gap-2.5">
+                  <span class="text-xl">👨‍🏫</span>
+                  <div>
+                    <div class="text-sm font-extrabold text-white">Guru</div>
+                    <div class="text-[11px] text-slate-400">Kelola Kelas</div>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Email atau Username</label>
+            <input type="text" id="login-username" required placeholder="Masukkan email atau username akun"
+              class="w-full px-4 py-3 rounded-xl bg-void border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-limeNeon transition">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Kata Sandi</label>
+            <input type="password" id="login-password" required placeholder="••••••••"
+              class="w-full px-4 py-3 rounded-xl bg-void border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-limeNeon transition">
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl btn-lime text-sm font-display tracking-wide uppercase cursor-pointer">
+            ⚡ Masuk ke O-Trik
+          </button>
+
+          <p class="text-[11px] text-center text-slate-400 pt-2">
+            Belum memiliki akun? Pilih tab <strong class="text-limeNeon">Daftar Baru</strong> di atas. Pendaftaran akun <strong>Guru</strong> memerlukan konfirmasi Admin Utama (<span class="text-cyan-300">fathur.otrik@guru.id</span>).
+          </p>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="register-form" onsubmit="handleRegister(event)" class="hidden space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Daftar Sebagai</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="regRole" value="siswa" checked onchange="toggleRegRoleNote()" class="peer hidden">
+                <div class="p-2.5 rounded-xl bg-void border border-white/10 peer-checked:border-limeNeon peer-checked:bg-limeNeon/10 transition text-center text-xs font-extrabold">
+                  🎓 Akun Siswa
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="regRole" value="guru" onchange="toggleRegRoleNote()" class="peer hidden">
+                <div class="p-2.5 rounded-xl bg-void border border-white/10 peer-checked:border-limeNeon peer-checked:bg-limeNeon/10 transition text-center text-xs font-extrabold">
+                  👨‍🏫 Akun Guru
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Dynamic Note for Guru Approval -->
+          <div id="reg-guru-approval-note" class="hidden p-3 rounded-xl bg-amber-500/15 border border-amber-500/35 text-[11px] text-amber-200 leading-relaxed">
+            <strong>⚠️ Ketentuan Pendaftaran Guru:</strong> Akun Guru baru tidak langsung aktif. Pendaftaran akan berstatus <strong>Menunggu Konfirmasi</strong> hingga disetujui oleh Admin Utama (<strong>Muh. Fathur Rahmat, S.Pd. Gr. / fathur.otrik@guru.id</strong>).
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Nama Lengkap & Gelar</label>
+            <input type="text" id="reg-fullname" required placeholder="Contoh: Andi Pratama / Siti Aminah, S.Pd."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-limeNeon">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Email Aktif</label>
+            <input type="email" id="reg-email" required placeholder="nama@sekolah.sch.id"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-limeNeon">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Username</label>
+              <input type="text" id="reg-username" required placeholder="andi_elektro"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-limeNeon">
+            </div>
+            <div>
+              <label id="reg-identity-label" class="block text-xs font-bold text-slate-300 mb-1">Kelas / Jurusan</label>
+              <input type="text" id="reg-identity" required placeholder="X TITL 1"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-limeNeon">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Kata Sandi</label>
+            <input type="password" id="reg-password" required minlength="4" placeholder="Minimal 4 karakter"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-limeNeon">
+          </div>
+
+          <button type="submit" id="reg-submit-btn" class="w-full py-3 rounded-xl btn-lime text-sm font-display uppercase tracking-wide cursor-pointer mt-2">
+            ✨ Daftar & Masuk Sekarang
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. WELCOME ANIMATION OVERLAY ==================== -->
+  <div id="welcome-overlay" class="hidden fixed inset-0 z-50 bg-void/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center">
+    <div class="relative mb-6">
+      <div class="w-28 h-28 rounded-3xl bg-gradient-to-br from-limeNeon via-emerald-400 to-cyan-400 flex items-center justify-center shadow-[0_0_60px_rgba(163,255,18,0.65)] animate-bolt-strike">
+        <svg class="w-16 h-16 text-void" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+        </svg>
+      </div>
+      <span id="welcome-role-badge" class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1 rounded-full bg-violetPromo text-white text-xs font-black uppercase tracking-wider border-2 border-void shadow-lg">
+        SISWA
+      </span>
+    </div>
+
+    <p class="text-limeNeon font-bold text-xs sm:text-sm uppercase tracking-[0.25em] mb-2 animate-pulse">
+      Sistem Kelistrikan Aktif
+    </p>
+    <h2 id="welcome-user-title" class="font-display font-black text-3xl sm:text-5xl text-white mb-3 tracking-tight">
+      Selamat Datang, Pengguna!
+    </h2>
+    <p id="welcome-subtitle" class="text-slate-400 text-sm sm:text-base max-w-md mb-8">
+      Menyiapkan ruang belajar interaktif O-Trik (Ondekiken Elektrik) untuk Anda...
+    </p>
+
+    <div class="w-64 h-2 bg-surface rounded-full overflow-hidden border border-white/10">
+      <div id="welcome-progress-bar" class="h-full bg-gradient-to-r from-limeNeon to-cyan-400 w-0 transition-all duration-1000 ease-out"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. MAIN APPLICATION DASHBOARD ==================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col">
+
+    <!-- TOP NAVBAR -->
+    <header class="sticky top-0 z-30 h-16 bg-[#0C0D14]/95 backdrop-blur-md border-b border-white/[0.06] px-3 sm:px-5 flex items-center justify-between gap-3">
+      <!-- Left: Mobile Menu + O-Trik Logo -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl bg-surface hover:bg-surfaceHover text-slate-300 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <button onclick="navigateTo('home')" class="flex items-center gap-2.5 group cursor-pointer text-left">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-limeNeon to-emerald-400 flex items-center justify-center shadow-md shadow-limeNeon/20 group-hover:scale-105 transition">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-void" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="font-display font-black text-lg sm:text-xl tracking-tight text-white">O-TRIK</span>
+            <span class="hidden sm:block text-[10px] font-bold text-limeNeon tracking-wider uppercase">Ondekiken Elektrik</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Center: Capsule Search Bar -->
+      <div class="flex-1 max-w-xl mx-2">
+        <div class="relative flex items-center">
+          <input id="global-search-input" type="text" oninput="handleGlobalSearch(this.value)"
+            placeholder="Cari materi hukum Ohm, simulasi PhET, atau tugas..."
+            class="w-full h-10 pl-4 pr-10 rounded-full bg-[#191B2B] hover:bg-[#202337] focus:bg-[#23263D] border border-white/[0.07] focus:border-limeNeon/60 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none transition">
+          <svg class="w-4 h-4 text-slate-400 absolute right-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right: Admin Utama Quick Button + User Role Pill + Notification + Logout -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <!-- Main Admin Quick Access Button (Visible only to fathur.otrik@guru.id) -->
+        <button id="header-admin-btn" onclick="navigateTo('admin')" class="hidden relative px-3 py-1.5 rounded-full bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-300 text-xs font-extrabold items-center gap-1.5 transition cursor-pointer">
+          <span>👑</span>
+          <span class="hidden sm:inline">Admin Utama</span>
+          <span id="header-pending-count" class="px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-black">0</span>
+        </button>
+
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-white/10">
+          <span id="header-role-icon" class="text-sm">🎓</span>
+          <div class="text-left leading-tight">
+            <div id="header-user-name" class="text-xs font-extrabold text-white max-w-[150px] truncate">Pengguna</div>
+            <div id="header-user-role" class="text-[10px] font-bold text-limeNeon uppercase">Siswa</div>
+          </div>
+        </div>
+
+        <button onclick="handleNotificationBellClick()" title="Notifikasi Sistem" class="relative w-9 h-9 rounded-full bg-surface hover:bg-surfaceHover border border-white/5 flex items-center justify-center text-slate-300 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/>
+          </svg>
+          <span id="notif-badge" class="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-rose-500 text-[10px] font-black text-white flex items-center justify-center">3</span>
+        </button>
+
+        <button onclick="logoutUser()" class="px-3.5 sm:px-4 h-9 rounded-full btn-lime text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer">
+          <span>Keluar</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- BODY LAYOUT: Slim Left Icon Sidebar + Main Content Area -->
+    <div class="flex flex-1 relative">
+
+      <!-- SLIM LEFT VERTICAL SIDEBAR -->
+      <aside id="left-sidebar" class="fixed lg:sticky top-16 left-0 z-20 h-[calc(100vh-4rem)] w-64 lg:w-[74px] hover:lg:w-64 bg-[#0F111B] border-r border-white/[0.06] flex flex-col justify-between py-3 px-2.5 transition-all duration-300 group -translate-x-full lg:translate-x-0 overflow-hidden">
+        <nav class="space-y-1.5">
+          <!-- Home / Beranda -->
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-item w-full flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-surface transition cursor-pointer">
+            <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 nav-icon-box">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+            </div>
+            <span class="text-sm font-bold whitespace-nowrap lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">Beranda Utama</span>
+          </button>
+
+          <!-- ADMIN UTAMA MENU (Visible ONLY to fathur.otrik@guru.id) -->
+          <button id="sidebar-admin-nav" onclick="navigateTo('admin')" data-nav="admin" class="hidden nav-item w-full items-center gap-3.5 px-3 py-2.5 rounded-xl text-amber-300 hover:text-amber-200 hover:bg-amber-500/10 border border-amber-400/20 transition cursor-pointer">
+            <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 nav-icon-box text-amber-400">
+              <span class="text-base">👑</span>
+            </div>
+            <div class="flex items-center justify-between flex-1 whitespace-nowrap lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
+              <span class="text-sm font-extrabold">Panel Admin Utama</span>
+              <span id="sidebar-pending-badge" class="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black">0</span>
+            </div>
+          </button>
+
+          <div class="h-px bg-white/[0.06] my-2"></div>
+
+          <!-- 1. Materi -->
+          <button onclick="navigateTo('materi')" data-nav="materi" class="nav-item w-full flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-surface transition cursor-pointer">
+            <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 nav-icon-box text-cyan-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <span class="text-sm font-bold whitespace-nowrap lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">1. Materi Listrik</span>
+          </button>
+
+          <!-- 2. Simulasi -->
+          <button onclick="navigateTo('simulasi')" data-nav="simulasi" class="nav-item w-full flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-surface transition cursor-pointer">
+            <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 nav-icon-box text-pink-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <span class="text-sm font-bold whitespace-nowrap lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">2. Simulasi PhET</span>
+          </button>
+
+          <!-- 3. Tugas -->
+          <button onclick="navigateTo('tugas')" data-nav="tugas" class="nav-item w-full flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-surface transition cursor-pointer">
+            <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 nav-icon-box text-amber-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            </div>
+            <span class="text-sm font-bold whitespace-nowrap lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">3. Tugas Kelas</span>
+          </button>
+
+          <!-- 4. Ujian -->
+          <button onclick="navigateTo('ujian')" data-nav="ujian" class="nav-item w-full flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-surface transition cursor-pointer">
+            <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 nav-icon-box text-emerald-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <span class="text-sm font-bold whitespace-nowrap lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">4. Ujian PAS</span>
+          </button>
+
+          <!-- 5. Komunitas -->
+          <button onclick="navigateTo('komunitas')" data-nav="komunitas" class="nav-item w-full flex items-center gap-3.5 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-surface transition cursor-pointer">
+            <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 nav-icon-box text-purple-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <span class="text-sm font-bold whitespace-nowrap lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">5. Komunitas WA</span>
+          </button>
+        </nav>
+
+        <!-- Bottom Sidebar Info -->
+        <div class="px-2 pt-3 border-t border-white/[0.06]">
+          <div class="flex items-center gap-3 px-1.5 py-2 rounded-xl bg-surface/60">
+            <span class="text-lg shrink-0">⚡</span>
+            <div class="whitespace-nowrap lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
+              <div class="text-xs font-extrabold text-white">O-Trik v3.0</div>
+              <div id="sidebar-footer-role" class="text-[10px] text-limeNeon">Mode Interaktif</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Mobile Backdrop -->
+      <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="hidden fixed inset-0 z-10 bg-black/60 lg:hidden"></div>
+
+      <!-- MAIN DYNAMIC CONTENT CONTAINER -->
+      <main id="main-content" class="flex-1 min-w-0 p-4 sm:p-6 lg:p-7 max-w-[1440px] mx-auto space-y-6">
+
+        <!-- ==================== SECTION: HOME / DASHBOARD OVERVIEW ==================== -->
+        <section id="section-home" class="space-y-6 animate-enter">
+
+          <!-- ADMIN UTAMA PENDING APPROVAL ALERT BANNER (Shown to fathur.otrik@guru.id when pending teachers > 0) -->
+          <div id="home-admin-pending-banner" class="hidden rounded-2xl bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-surface border border-amber-400/40 p-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-2xl shrink-0">
+                👑
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-black uppercase tracking-wider text-amber-300">Notifikasi Admin Utama</span>
+                  <span id="home-pending-pill" class="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black">1 Menunggu</span>
+                </div>
+                <p id="home-pending-text" class="text-xs sm:text-sm text-slate-200 mt-0.5">
+                  Ada pendaftar akun Guru baru yang menunggu konfirmasi Anda sebelum dapat mengakses sistem.
+                </p>
+              </div>
+            </div>
+            <button onclick="navigateTo('admin')" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-void text-xs font-black uppercase tracking-wide shrink-0 cursor-pointer transition">
+              Buka Panel Konfirmasi →
+            </button>
+          </div>
+
+          <!-- TOP ROW: 5 CRAZYGAMES-STYLE COLORFUL GRADIENT CATEGORY CARDS -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3.5">
+            <!-- Card 1: Materi -->
+            <button onclick="navigateTo('materi')" class="bento-card relative h-28 sm:h-32 rounded-2xl p-4 text-left overflow-hidden bg-gradient-to-br from-[#0F354D] via-[#122238] to-[#151726] border border-cyan-500/20 flex flex-col justify-between cursor-pointer group">
+              <div class="flex justify-between items-start">
+                <span class="px-2 py-0.5 rounded-md bg-cyan-400/15 text-cyan-300 text-[10px] font-extrabold uppercase">Menu 01</span>
+                <span class="text-3xl sm:text-4xl group-hover:scale-110 transition-transform">📘</span>
+              </div>
+              <div>
+                <div class="font-display font-black text-base sm:text-lg text-cyan-300 leading-tight">Materi Listrik</div>
+                <div class="text-[11px] text-slate-300/80">6 Pokok Bahasan</div>
+              </div>
+            </button>
+
+            <!-- Card 2: Simulasi -->
+            <button onclick="navigateTo('simulasi')" class="bento-card relative h-28 sm:h-32 rounded-2xl p-4 text-left overflow-hidden bg-gradient-to-br from-[#4D1438] via-[#2D1631] to-[#151726] border border-pink-500/20 flex flex-col justify-between cursor-pointer group">
+              <div class="flex justify-between items-start">
+                <span class="px-2 py-0.5 rounded-md bg-pink-400/15 text-pink-300 text-[10px] font-extrabold uppercase">Menu 02</span>
+                <span class="text-3xl sm:text-4xl group-hover:scale-110 transition-transform">⚡</span>
+              </div>
+              <div>
+                <div class="font-display font-black text-base sm:text-lg text-pink-300 leading-tight">Simulasi PhET</div>
+                <div class="text-[11px] text-slate-300/80">Lab Rangkaian Virtual</div>
+              </div>
+            </button>
+
+            <!-- Card 3: Tugas -->
+            <button onclick="navigateTo('tugas')" class="bento-card relative h-28 sm:h-32 rounded-2xl p-4 text-left overflow-hidden bg-gradient-to-br from-[#124A42] via-[#132E32] to-[#151726] border border-emerald-500/20 flex flex-col justify-between cursor-pointer group">
+              <div class="flex justify-between items-start">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-400/15 text-emerald-300 text-[10px] font-extrabold uppercase">Menu 03</span>
+                <span class="text-3xl sm:text-4xl group-hover:scale-110 transition-transform">📝</span>
+              </div>
+              <div>
+                <div class="font-display font-black text-base sm:text-lg text-emerald-300 leading-tight">Tugas & Proyek</div>
+                <div class="text-[11px] text-slate-300/80">Kumpul & Nilai</div>
+              </div>
+            </button>
+
+            <!-- Card 4: Ujian -->
+            <button onclick="navigateTo('ujian')" class="bento-card relative h-28 sm:h-32 rounded-2xl p-4 text-left overflow-hidden bg-gradient-to-br from-[#4A3B12] via-[#2C2518] to-[#151726] border border-amber-500/20 flex flex-col justify-between cursor-pointer group">
+              <div class="flex justify-between items-start">
+                <span class="px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-300 text-[10px] font-extrabold uppercase">Menu 04</span>
+                <span class="text-3xl sm:text-4xl group-hover:scale-110 transition-transform">🛡️</span>
+              </div>
+              <div>
+                <div class="font-display font-black text-base sm:text-lg text-amber-300 leading-tight">Ujian PAS</div>
+                <div class="text-[11px] text-slate-300/80">Mode Anti-Curang</div>
+              </div>
+            </button>
+
+            <!-- Card 5: Komunitas -->
+            <button onclick="navigateTo('komunitas')" class="bento-card col-span-2 sm:col-span-1 relative h-28 sm:h-32 rounded-2xl p-4 text-left overflow-hidden bg-gradient-to-br from-[#1A4B22] via-[#162C22] to-[#151726] border border-limeNeon/25 flex flex-col justify-between cursor-pointer group">
+              <div class="flex justify-between items-start">
+                <span class="px-2 py-0.5 rounded-md bg-limeNeon/15 text-limeNeon text-[10px] font-extrabold uppercase">Menu 05</span>
+                <span class="text-3xl sm:text-4xl group-hover:scale-110 transition-transform">💬</span>
+              </div>
+              <div>
+                <div class="font-display font-black text-base sm:text-lg text-limeNeon leading-tight">Komunitas WA</div>
+                <div class="text-[11px] text-slate-300/80">Grup Diskusi Kelas</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- MIDDLE BRIGHT PURPLE PROMO BANNER WITH CUTE LIGHTNING MASCOT -->
+          <div class="relative rounded-2xl bg-gradient-to-r from-[#5D2CE6] via-[#713DF5] to-[#5625D9] p-4 sm:px-7 sm:py-5 flex flex-col md:flex-row items-center justify-between gap-4 overflow-hidden shadow-xl border border-white/15">
+            <div class="pointer-events-none absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-white/10 blur-2xl"></div>
+
+            <div class="flex items-center gap-4 z-10">
+              <!-- Cute Lightning Mascot SVG -->
+              <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-[#3D18A8]/80 border-2 border-limeNeon/60 flex items-center justify-center animate-float shadow-lg">
+                <svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 80 80" fill="none">
+                  <path d="M44 8L18 44H38L34 72L62 36H42L44 8Z" fill="#A3FF12" stroke="#0C0D14" stroke-width="3" stroke-linejoin="round"/>
+                  <circle cx="36" cy="39" r="3.5" fill="#0C0D14"/>
+                  <circle cx="46" cy="39" r="3.5" fill="#0C0D14"/>
+                  <circle cx="37" cy="38" r="1.2" fill="#FFFFFF"/>
+                  <circle cx="47" cy="38" r="1.2" fill="#FFFFFF"/>
+                  <path d="M38 45C39.5 47 42.5 47 44 45" stroke="#0C0D14" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="text-limeNeon font-display font-black text-base sm:text-xl tracking-wide uppercase flex items-center gap-1.5">
+                    <span>⚡</span> PRAKTIKUM LISTRIK INTERAKTIF
+                  </span>
+                  <span id="banner-role-tag" class="px-2.5 py-0.5 rounded-full bg-black/30 text-white text-[11px] font-bold">
+                    Halo, Pembelajar!
+                  </span>
+                </div>
+                <p class="text-white/90 text-xs sm:text-sm max-w-2xl">
+                  Rakit rangkaian seri-paralel tanpa takut korsleting! Gunakan simulator PhET Colorado atau uji pemahamanmu lewat kalkulator Hukum Ohm.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0 z-10 w-full md:w-auto justify-end">
+              <button onclick="navigateTo('simulasi')" class="w-full md:w-auto px-5 py-2.5 rounded-full btn-lime text-xs sm:text-sm font-extrabold cursor-pointer">
+                Mulai Simulasi Lab
+              </button>
+            </div>
+          </div>
+
+          <!-- BENTO GRID: FEATURED MODULES & SIMULATIONS -->
+          <div>
+            <div class="flex items-center justify-between mb-3.5">
+              <h2 class="font-display font-black text-lg sm:text-xl text-white flex items-center gap-2">
+                <span>🔥</span> Pokok Bahasan & Lab Populer Hari Ini
+              </h2>
+              <button onclick="navigateTo('materi')" class="text-xs font-bold text-limeNeon hover:underline cursor-pointer">
+                Lihat Semua Materi →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+              <!-- Large Featured Card Left (Span 5) -->
+              <div onclick="openMateriDirect(2)" class="bento-card md:col-span-5 rounded-2xl bg-gradient-to-br from-[#1C2340] via-[#151726] to-[#0E1324] border border-white/10 p-5 flex flex-col justify-between cursor-pointer relative overflow-hidden min-h-[230px]">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-limeNeon text-void text-[11px] font-black uppercase">Materi Inti</span>
+                  <span class="text-xs font-bold text-cyan-300">Bab 3 • Interaktif</span>
+                </div>
+                <div class="my-4">
+                  <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-3xl mb-3">
+                    🔗
+                  </div>
+                  <h3 class="font-display font-black text-xl sm:text-2xl text-white mb-1.5">Rangkaian Listrik DC & Hukum Kirchhoff</h3>
+                  <p class="text-xs sm:text-sm text-slate-400">
+                    Analisis susunan Seri, Paralel, KCL & KVL lengkap dengan kalkulator hambatan pengganti secara real-time.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between text-xs font-bold text-limeNeon">
+                  <span>Buka Modul + Kalkulator</span>
+                  <span>→</span>
+                </div>
+              </div>
+
+              <!-- Middle 4 Compact Bento Cards (Span 4) -->
+              <div class="md:col-span-4 grid grid-cols-2 gap-3.5">
+                <div onclick="openSimulasiDirect('circuit-construction-kit-dc')" class="bento-card rounded-2xl bg-surface border border-white/10 p-4 flex flex-col justify-between cursor-pointer">
+                  <div class="w-10 h-10 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center text-xl">🔌</div>
+                  <div class="mt-3">
+                    <span class="text-[10px] font-bold text-pink-400 uppercase">PhET Lab</span>
+                    <h4 class="font-display font-extrabold text-sm text-white leading-snug">Kit Rangkaian DC</h4>
+                  </div>
+                </div>
+
+                <div onclick="openMateriDirect(1)" class="bento-card rounded-2xl bg-surface border border-white/10 p-4 flex flex-col justify-between cursor-pointer">
+                  <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl">🎨</div>
+                  <div class="mt-3">
+                    <span class="text-[10px] font-bold text-amber-400 uppercase">Alat Bantu</span>
+                    <h4 class="font-display font-extrabold text-sm text-white leading-snug">Kode Warna Resistor</h4>
+                  </div>
+                </div>
+
+                <div onclick="navigateTo('tugas')" class="bento-card rounded-2xl bg-surface border border-white/10 p-4 flex flex-col justify-between cursor-pointer">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl">📤</div>
+                  <div class="mt-3">
+                    <span class="text-[10px] font-bold text-emerald-400 uppercase">Penugasan</span>
+                    <h4 class="font-display font-extrabold text-sm text-white leading-snug">Upload Tugas Praktik</h4>
+                  </div>
+                </div>
+
+                <div onclick="navigateTo('ujian')" class="bento-card rounded-2xl bg-surface border border-white/10 p-4 flex flex-col justify-between cursor-pointer">
+                  <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xl">🔒</div>
+                  <div class="mt-3">
+                    <span class="text-[10px] font-bold text-purple-400 uppercase">Evaluasi</span>
+                    <h4 class="font-display font-extrabold text-sm text-white leading-snug">Ujian PAS Online</h4>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Featured Card (Span 3) -->
+              <div onclick="openSimulasiDirect('ohms-law')" class="bento-card md:col-span-3 rounded-2xl bg-gradient-to-b from-[#2A1942] to-[#151726] border border-purple-500/20 p-5 flex flex-col justify-between cursor-pointer">
+                <div>
+                  <span class="px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-300 text-[10px] font-extrabold uppercase">Simulasi Unggulan</span>
+                  <div class="text-4xl my-4">🔋</div>
+                  <h3 class="font-display font-black text-lg text-white mb-1">Lab Hukum Ohm PhET</h3>
+                  <p class="text-xs text-slate-400">Geser nilai tegangan (V) dan hambatan (R) untuk mengamati perubahan arus listrik secara visual.</p>
+                </div>
+                <button class="mt-4 w-full py-2 rounded-xl bg-white/10 hover:bg-limeNeon hover:text-void text-xs font-extrabold transition cursor-pointer">
+                  Jalankan Simulasi
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION ADMIN UTAMA (KONFIRMASI AKUN GURU) ==================== -->
+        <section id="section-admin" class="hidden space-y-6 animate-enter">
+          <div class="bg-gradient-to-r from-[#2D220D] via-[#1C1A29] to-surface border border-amber-400/35 rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-black uppercase tracking-wider">
+                <span>👑</span> Otoritas Admin Utama O-Trik
+              </div>
+              <h1 class="font-display font-black text-2xl sm:text-3xl text-white">Panel Konfirmasi & Manajemen Akun Guru</h1>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
+                Kendali penuh oleh <strong>Muh. Fathur Rahmat, S.Pd. Gr. (fathur.otrik@guru.id)</strong>. Setiap pendaftaran akun guru baru wajib dikonfirmasi di sini sebelum guru tersebut dapat masuk ke platform.
+              </p>
+            </div>
+            <div class="px-4 py-2.5 rounded-2xl bg-void/80 border border-amber-400/30 text-right shrink-0">
+              <div class="text-[10px] uppercase font-bold text-slate-400">Status Admin</div>
+              <div class="text-xs font-black text-limeNeon">TERVERIFIKASI • ADMIN UTAMA</div>
+            </div>
+          </div>
+
+          <!-- Ringkasan Statistik Pengguna -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-surface border border-white/10 rounded-2xl p-5 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-slate-400 uppercase">Guru Aktif / Terkonfirmasi</div>
+                <div id="stat-approved-teachers" class="font-display font-black text-3xl text-limeNeon mt-1">1</div>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-limeNeon/15 text-limeNeon flex items-center justify-center text-2xl">👨‍🏫</div>
+            </div>
+
+            <div class="bg-surface border border-amber-400/30 rounded-2xl p-5 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-amber-300 uppercase">Guru Menunggu Konfirmasi</div>
+                <div id="stat-pending-teachers" class="font-display font-black text-3xl text-amber-400 mt-1">0</div>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-amber-400/15 text-amber-300 flex items-center justify-center text-2xl">⏳</div>
+            </div>
+
+            <div class="bg-surface border border-white/10 rounded-2xl p-5 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-slate-400 uppercase">Total Siswa Terdaftar</div>
+                <div id="stat-registered-students" class="font-display font-black text-3xl text-cyan-400 mt-1">0</div>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-cyan-400/15 text-cyan-300 flex items-center justify-center text-2xl">🎓</div>
+            </div>
+          </div>
+
+          <!-- Daftar Pengajuan Akun Guru Baru (Pending) -->
+          <div class="bg-surface border border-amber-400/25 rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-display font-black text-lg sm:text-xl text-white flex items-center gap-2">
+                <span>⏳</span> Pengajuan Akun Guru Menunggu Konfirmasi
+              </h2>
+              <span id="pending-list-badge" class="px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-extrabold">
+                0 Pengajuan
+              </span>
+            </div>
+
+            <div id="pending-teachers-container" class="space-y-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Daftar Seluruh Akun Guru Aktif / Terdaftar -->
+          <div class="bg-surface border border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-display font-black text-lg sm:text-xl text-white flex items-center gap-2">
+                <span>✅</span> Daftar Akun Guru Terdaftar & Status Akses
+              </h2>
+              <span class="text-xs text-slate-400">Akun Admin Utama dilindungi sistem</span>
+            </div>
+
+            <div id="all-teachers-table-wrapper" class="overflow-x-auto">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 1: MENU MATERI ==================== -->
+        <section id="section-materi" class="hidden space-y-6 animate-enter">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface border border-white/10 rounded-2xl p-5">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">Menu 1 • Kurikulum Dasar Listrik & Elektronika Kelas X</span>
+              <h1 class="font-display font-black text-2xl sm:text-3xl text-white mt-0.5">Pokok Bahasan Dasar Listrik</h1>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Pilih salah satu submenu pokok bahasan di bawah untuk mempelajari konsep, rumus, dan alat praktikum interaktif.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-3 py-1.5 rounded-xl bg-void border border-white/10 text-xs font-bold text-limeNeon">
+                6 Submenu Interaktif
+              </span>
+            </div>
+          </div>
+
+          <!-- Submenu Pills Navigation -->
+          <div id="materi-submenu-tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Active Submenu Interactive Reader -->
+          <div id="materi-content-viewer" class="bg-surface border border-white/10 rounded-3xl p-5 sm:p-8 shadow-xl">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 2: MENU SIMULASI PHET ==================== -->
+        <section id="section-simulasi" class="hidden space-y-6 animate-enter">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface border border-white/10 rounded-2xl p-5">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-pink-400">Menu 2 • PhET Interactive Simulations (University of Colorado)</span>
+              <h1 class="font-display font-black text-2xl sm:text-3xl text-white mt-0.5">Laboratorium Virtual Kelistrikan</h1>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Klik simulasi HTML5 di bawah untuk menjalankan percobaan rangkaian listrik, magnet, dan kapasitor langsung di layar.</p>
+            </div>
+            <a href="https://phet.colorado.edu/in/simulations/filter?subjects=electricity-magnets-and-circuits&levels=high-school" target="_blank" rel="noopener noreferrer"
+              class="px-4 py-2.5 rounded-xl bg-surfaceElevated hover:bg-white/10 border border-white/10 text-xs font-bold text-cyan-300 shrink-0 text-center">
+              Portal Resmi PhET ↗
+            </a>
+          </div>
+
+          <!-- Active PhET Iframe Stage -->
+          <div id="phet-stage-container" class="bg-surface border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
+            <div class="px-5 py-3.5 bg-[#191C2E] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-full bg-limeNeon animate-pulse"></span>
+                <div>
+                  <h2 id="active-sim-title" class="font-display font-extrabold text-sm sm:text-base text-white">Circuit Construction Kit: DC</h2>
+                  <p id="active-sim-guide" class="text-[11px] text-slate-400">Tarik komponen baterai, kabel, lampu, dan saklar ke papan kerja untuk membuat rangkaian tertutup.</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="toggleSimFullscreen()" class="px-3 py-1.5 rounded-xl bg-void hover:bg-white/10 border border-white/10 text-xs font-bold text-white cursor-pointer">
+                  ⛶ Layar Penuh
+                </button>
+                <a id="active-sim-external" href="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_in.html" target="_blank" rel="noopener noreferrer"
+                  class="px-3 py-1.5 rounded-xl btn-lime text-xs font-extrabold">
+                  Buka Tab Baru ↗
+                </a>
+              </div>
+            </div>
+
+            <div id="phet-iframe-wrapper" class="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[620px] bg-black">
+              <iframe id="phet-iframe"
+                src="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_in.html"
+                class="w-full h-full border-0"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+
+          <!-- Grid of PhET Electricity & Circuits Simulations -->
+          <div>
+            <h3 class="font-display font-extrabold text-lg text-white mb-3">Pilih Modul Simulasi PhET (Electricity, Magnets & Circuits):</h3>
+            <div id="phet-sim-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 3: MENU TUGAS ==================== -->
+        <section id="section-tugas" class="hidden space-y-6 animate-enter">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface border border-white/10 rounded-2xl p-5">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Menu 3 • Manajemen Tugas & Praktikum</span>
+              <h1 class="font-display font-black text-2xl sm:text-3xl text-white mt-0.5">Daftar Tugas Dasar Listrik</h1>
+              <p id="tugas-role-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1">Kerjakan tugas dari guru dan unggah hasil pekerjaan Anda melalui tautan pengumpulan.</p>
+            </div>
+            <div id="tugas-role-pill" class="px-3.5 py-2 rounded-xl bg-void border border-white/10 text-xs font-extrabold text-limeNeon self-start sm:self-center">
+              Mode Siswa
+            </div>
+          </div>
+
+          <!-- TEACHER ONLY: ADD NEW ASSIGNMENT PANEL -->
+          <div id="teacher-add-tugas-panel" class="hidden bg-gradient-to-br from-[#192238] to-surface border border-limeNeon/30 rounded-3xl p-5 sm:p-7 shadow-xl">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="w-8 h-8 rounded-xl bg-limeNeon text-void flex items-center justify-center font-black text-lg">+</span>
+              <div>
+                <h2 class="font-display font-black text-lg text-white">Panel Guru: Tambah Tugas Baru</h2>
+                <p class="text-xs text-slate-400">Tugas yang ditambahkan akan langsung muncul pada akun seluruh siswa.</p>
+              </div>
+            </div>
+
+            <form onsubmit="handleAddTugas(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Judul Tugas</label>
+                <input type="text" id="new-tugas-title" required placeholder="Contoh: Laporan Praktikum Rangkaian Seri-Paralel"
+                  class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white focus:outline-none focus:border-limeNeon">
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Batas Waktu Pengumpulan (Deadline)</label>
+                <input type="text" id="new-tugas-deadline" required placeholder="Contoh: Jumat, 20 Desember 2026 • 23:59 WITA"
+                  class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white focus:outline-none focus:border-limeNeon">
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-slate-300 mb-1">Instruksi & Detail Tugas</label>
+                <textarea id="new-tugas-desc" rows="2" required placeholder="Tuliskan langkah pengerjaan atau soal tugas..."
+                  class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white focus:outline-none focus:border-limeNeon"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Tautan Pengumpulan / Lembar Kerja (Opsional)</label>
+                <input type="url" id="new-tugas-link" placeholder="https://forms.gle/... atau kosongkan untuk upload langsung di O-Trik"
+                  class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white focus:outline-none focus:border-limeNeon">
+              </div>
+
+              <div class="flex items-end">
+                <button type="submit" class="w-full py-2.5 px-5 rounded-xl btn-lime text-sm font-extrabold cursor-pointer">
+                  📢 Publikasikan Tugas ke Siswa
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- LIST OF ASSIGNMENTS -->
+          <div id="tugas-list-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- TEACHER ONLY: STUDENT SUBMISSIONS RECAP -->
+          <div id="teacher-submissions-panel" class="hidden bg-surface border border-white/10 rounded-3xl p-5 sm:p-6">
+            <h3 class="font-display font-black text-lg text-white mb-3 flex items-center gap-2">
+              <span>📋</span> Rekap Pengumpulan Jawaban Siswa
+            </h3>
+            <div id="submissions-table-wrapper" class="overflow-x-auto">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 4: MENU UJIAN (PAS + LOCKDOWN ANTI-CHEAT) ==================== -->
+        <section id="section-ujian" class="hidden space-y-6 animate-enter">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface border border-white/10 rounded-2xl p-5">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Menu 4 • Penilaian Akhir Semester (PAS)</span>
+              <h1 class="font-display font-black text-2xl sm:text-3xl text-white mt-0.5">Ujian Online Dasar Listrik</h1>
+              <p id="ujian-header-desc" class="text-xs sm:text-sm text-slate-400 mt-1">Dilengkapi sistem pengawas otomatis (Exam Lockdown) untuk menjaga kejujuran ujian.</p>
+            </div>
+            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs font-bold text-rose-300">
+              <span>🛡️</span> Proteksi Anti-Pindah Tab Aktif
+            </div>
+          </div>
+
+          <!-- TEACHER VIEW FOR UJIAN: UPLOAD QUIZ OR HTML5 EXAM -->
+          <div id="teacher-ujian-panel" class="hidden space-y-6">
+            <div class="bg-surface border border-limeNeon/30 rounded-3xl p-5 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                  <h2 class="font-display font-black text-xl text-white">Panel Guru: Upload / Buat Soal Ujian PAS</h2>
+                  <p class="text-xs text-slate-400">Pilih metode pembuatan soal: Quiz Pilihan Ganda Interaktif atau Upload Kode/File HTML5.</p>
+                </div>
+                <div class="flex gap-2 p-1 bg-void rounded-xl border border-white/10">
+                  <button type="button" id="btn-mode-quiz" onclick="switchExamUploadMode('quiz')" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-limeNeon text-void cursor-pointer">
+                    1. Buat Soal Quiz
+                  </button>
+                  <button type="button" id="btn-mode-html5" onclick="switchExamUploadMode('html5')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer">
+                    2. Upload HTML5
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mode A: Add Multiple Choice Quiz Question -->
+              <form id="form-upload-quiz" onsubmit="handleAddQuizQuestion(event)" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div class="md:col-span-2">
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Judul Paket Ujian</label>
+                    <input type="text" id="quiz-exam-title" value="Penilaian Akhir Semester (PAS) — Dasar Listrik & Elektronika" required
+                      class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white focus:border-limeNeon focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Durasi Ujian (Menit)</label>
+                    <input type="number" id="quiz-exam-duration" value="45" min="5" max="180" required
+                      class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white focus:border-limeNeon focus:outline-none">
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Pertanyaan Baru</label>
+                  <textarea id="new-q-text" rows="2" required placeholder="Tuliskan butir soal ujian di sini..."
+                    class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white focus:border-limeNeon focus:outline-none"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input type="text" id="new-q-opt0" required placeholder="Pilihan A" class="px-3.5 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white">
+                  <input type="text" id="new-q-opt1" required placeholder="Pilihan B" class="px-3.5 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white">
+                  <input type="text" id="new-q-opt2" required placeholder="Pilihan C" class="px-3.5 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white">
+                  <input type="text" id="new-q-opt3" required placeholder="Pilihan D" class="px-3.5 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white">
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                  <div class="flex items-center gap-3">
+                    <label class="text-xs font-bold text-slate-300">Kunci Jawaban Benar:</label>
+                    <select id="new-q-answer" class="px-3 py-2 rounded-xl bg-void border border-white/10 text-xs font-bold text-limeNeon">
+                      <option value="0">Pilihan A</option>
+                      <option value="1">Pilihan B</option>
+                      <option value="2">Pilihan C</option>
+                      <option value="3">Pilihan D</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="px-5 py-2.5 rounded-xl btn-lime text-xs sm:text-sm font-extrabold cursor-pointer">
+                    + Tambahkan Soal ke Paket Ujian
+                  </button>
+                </div>
+              </form>
+
+              <!-- Mode B: Upload HTML5 Interactive Exam -->
+              <form id="form-upload-html5" onsubmit="handleUploadHtml5Exam(event)" class="hidden space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Judul Ujian HTML5</label>
+                  <input type="text" id="html5-exam-title" required placeholder="Contoh: Ujian Simulasi Interaktif Rangkaian Listrik HTML5"
+                    class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white focus:border-limeNeon focus:outline-none">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Upload File .html (iSpring / Articulate / Quiz HTML5)</label>
+                  <input type="file" id="html5-file-input" accept=".html,.htm" onchange="readHtml5File(event)"
+                    class="w-full px-4 py-2.5 rounded-xl bg-void border border-dashed border-white/20 text-xs text-slate-300 file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-limeNeon file:text-void file:font-bold">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">Atau Tempel Kode HTML5 Soal Ujian</label>
+                  <textarea id="html5-code-textarea" rows="4" placeholder="<!DOCTYPE html><html><body>...</body></html>"
+                    class="w-full px-4 py-2.5 rounded-xl bg-void border border-white/10 text-xs font-mono text-cyan-300 focus:border-limeNeon focus:outline-none"></textarea>
+                </div>
+
+                <button type="submit" class="px-5 py-2.5 rounded-xl btn-lime text-xs sm:text-sm font-extrabold cursor-pointer">
+                  🚀 Terbitkan Ujian HTML5 untuk Siswa
+                </button>
+              </form>
+            </div>
+
+            <!-- Bank Soal Preview & Hasil Nilai Siswa -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="bg-surface border border-white/10 rounded-3xl p-5">
+                <h3 class="font-display font-black text-base text-white mb-3">📚 Daftar Soal PAS Aktif (<span id="teacher-q-count">0</span> Soal)</h3>
+                <div id="teacher-question-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+              </div>
+
+              <div class="bg-surface border border-white/10 rounded-3xl p-5">
+                <h3 class="font-display font-black text-base text-white mb-3">📊 Hasil Ujian & Log Pelanggaran Siswa</h3>
+                <div id="teacher-exam-results" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STUDENT VIEW FOR UJIAN: EXAM LOBBY -->
+          <div id="student-ujian-lobby" class="hidden grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Standard Quiz Card -->
+            <div class="bg-surface border border-white/10 rounded-3xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-extrabold">Paket Utama • Quiz</span>
+                  <span id="lobby-q-count" class="text-xs font-bold text-slate-400">5 Soal • 45 Menit</span>
+                </div>
+                <h2 id="lobby-exam-title" class="font-display font-black text-xl text-white mb-2">Penilaian Akhir Semester (PAS) — Dasar Listrik & Elektronika</h2>
+                <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-xs text-rose-200 space-y-1.5 mb-5">
+                  <div class="font-extrabold text-rose-300 flex items-center gap-1.5">
+                    <span>⚠️</span> PERATURAN KETAT UJIAN ONLINE:
+                  </div>
+                  <p>1. Selama ujian berlangsung, Anda <strong>dilarang membuka aplikasi, tab browser, atau laman website lain</strong>.</p>
+                  <p>2. Sistem akan mengunci layar penuh dan mendeteksi setiap perpindahan fokus/aplikasi.</p>
+                  <p>3. Anda hanya dapat keluar setelah menekan <strong>Selesai & Kumpulkan</strong> atau tombol <strong>Keluar Ujian</strong>.</p>
+                </div>
+              </div>
+              <button onclick="startLockedExam('quiz')" class="w-full py-3.5 rounded-xl btn-lime text-sm font-display uppercase tracking-wide cursor-pointer">
+                🔒 Mulai Ujian Sekarang
+              </button>
+            </div>
+
+            <!-- HTML5 Uploaded Exam Card -->
+            <div id="lobby-html5-card" class="bg-surface border border-white/10 rounded-3xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-3 py-1 rounded-full bg-cyan-400/15 text-cyan-300 text-xs font-extrabold">Paket Interaktif HTML5</span>
+                  <span class="text-xs font-bold text-slate-400">Mode Terkunci</span>
+                </div>
+                <h2 id="lobby-html5-title" class="font-display font-black text-xl text-white mb-2">Ujian Simulasi Praktik Rangkaian HTML5</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mb-5">
+                  Soal ujian interaktif berbasis HTML5 yang diunggah oleh guru. Sama seperti ujian utama, perpindahan tab/aplikasi akan diblokir dan dicatat otomatis.
+                </p>
+              </div>
+              <button onclick="startLockedExam('html5')" class="w-full py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-void text-sm font-display font-black uppercase tracking-wide transition cursor-pointer">
+                ⚡ Buka Ujian HTML5 Terkunci
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 5: MENU KOMUNITAS WHATSAPP ==================== -->
+        <section id="section-komunitas" class="hidden space-y-6 animate-enter">
+          <div class="bg-gradient-to-r from-[#133A27] via-[#152826] to-surface border border-emerald-500/25 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-5">
+            <div class="space-y-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">
+                <span>💬</span> Menu 5 • Komunitas Belajar O-Trik
+              </span>
+              <h1 class="font-display font-black text-2xl sm:text-3xl text-white">Grup WhatsApp Kelas Dasar Listrik</h1>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
+                Bergabunglah ke grup WhatsApp resmi untuk berdiskusi mengenai materi kelistrikan, konsultasi simulasi PhET, info jadwal tugas, dan pengumuman penting dari guru.
+              </p>
+            </div>
+            <div class="w-20 h-20 rounded-3xl bg-[#25D366]/20 border border-[#25D366]/40 flex items-center justify-center shrink-0">
+              <svg class="w-11 h-11 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-1.87-.915-3.577-2.361-4.632a5.736 5.736 0 00-3.403-1.139zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Teacher Only: Add WhatsApp Group Link -->
+          <div id="teacher-wa-panel" class="hidden bg-surface border border-limeNeon/30 rounded-2xl p-5">
+            <h3 class="font-display font-extrabold text-base text-white mb-3">👨‍🏫 Tambah Tautan Grup WhatsApp Baru</h3>
+            <form onsubmit="handleAddWaGroup(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <input type="text" id="wa-group-name" required placeholder="Nama Grup (mis: Grup Kelas X TITL 2)"
+                class="px-3.5 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white">
+              <input type="url" id="wa-group-url" required placeholder="https://chat.whatsapp.com/..."
+                class="px-3.5 py-2.5 rounded-xl bg-void border border-white/10 text-sm text-white">
+              <button type="submit" class="py-2.5 px-4 rounded-xl btn-lime text-xs sm:text-sm font-extrabold cursor-pointer">
+                + Simpan Grup WhatsApp
+              </button>
+            </form>
+          </div>
+
+          <!-- WhatsApp Group Cards -->
+          <div id="wa-groups-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Papan Pengumuman Kelas -->
+          <div class="bg-surface border border-white/10 rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-black text-lg text-white flex items-center gap-2">
+                <span>📢</span> Papan Pengumuman Kelas O-Trik
+              </h3>
+              <span class="px-3 py-1 rounded-full bg-limeNeon/15 text-limeNeon text-xs font-extrabold">Terbaru</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-void border border-white/5 space-y-1.5">
+                <div class="text-[11px] font-bold text-cyan-300">Disampaikan oleh Muh. Fathur Rahmat, S.Pd. Gr.</div>
+                <h4 class="font-display font-extrabold text-sm text-white">Persiapan Praktikum Rangkaian DC & Hukum Ohm</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  Seluruh siswa kelas X wajib mempelajari Bab 1 hingga Bab 3 pada menu Materi dan mencoba simulasi Circuit Construction Kit: DC sebelum pertemuan praktikum berikutnya.
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-void border border-white/5 space-y-1.5">
+                <div class="text-[11px] font-bold text-amber-300">Info Evaluasi Penilaian Akhir Semester (PAS)</div>
+                <h4 class="font-display font-extrabold text-sm text-white">Ketentuan Ujian Online Mode Terkunci</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  Pastikan koneksi internet stabil sebelum menekan tombol Mulai Ujian. Dilarang membuka tab browser atau aplikasi lain selama sesi ujian berlangsung.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== LOCKED EXAM FULLSCREEN OVERLAY (ANTI-CHEAT) ==================== -->
+  <div id="locked-exam-overlay" class="hidden fixed inset-0 z-50 bg-[#08090F] flex flex-col exam-lock-active">
+    <div class="h-16 px-4 sm:px-6 bg-[#131524] border-b border-rose-500/30 flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-rose-500 text-white text-xs font-black uppercase animate-pulse">
+          🔒 UJIAN TERKUNCI
+        </span>
+        <div>
+          <h2 id="active-exam-header-title" class="font-display font-extrabold text-sm sm:text-base text-white truncate max-w-[200px] sm:max-w-md">
+            Penilaian Akhir Semester
+          </h2>
+          <p class="text-[11px] text-slate-400">Dilarang berpindah tab/aplikasi lain • Pelanggaran: <span id="cheat-counter-display" class="text-rose-400 font-black">0/3</span></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="px-3.5 py-1.5 rounded-xl bg-void border border-amber-400/30 text-amber-300 font-mono font-extrabold text-sm">
+          ⏱️ <span id="exam-timer-display">45:00</span>
+        </div>
+        <button onclick="requestExitLockedExam()" class="px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/40 text-xs font-extrabold transition cursor-pointer">
+          Keluar Ujian
+        </button>
+      </div>
+    </div>
+
+    <div id="locked-exam-body" class="flex-1 overflow-y-auto p-4 sm:p-8 max-w-4xl w-full mx-auto">
+      <!-- Populated dynamically with Quiz or HTML5 iframe -->
+    </div>
+  </div>
+
+  <!-- ==================== ANTI-CHEAT WARNING MODAL ==================== -->
+  <div id="anticheat-warning-modal" class="hidden fixed inset-0 z-[60] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-[#1B1018] border-2 border-rose-500 rounded-3xl p-6 sm:p-7 text-center shadow-[0_0_60px_rgba(244,63,94,0.5)] animate-bolt-strike">
+      <div class="w-16 h-16 rounded-2xl bg-rose-500/20 border border-rose-500 text-rose-400 flex items-center justify-center text-4xl mx-auto mb-4">
+        🚨
+      </div>
+      <h3 class="font-display font-black text-xl sm:text-2xl text-rose-400 uppercase tracking-wide mb-2">
+        PERINGATAN KEAMANAN UJIAN!
+      </h3>
+      <p id="anticheat-warning-msg" class="text-sm text-slate-200 leading-relaxed mb-4">
+        Anda terdeteksi mencoba membuka aplikasi atau laman website lain saat ujian berlangsung! Siswa dilarang meninggalkan halaman ujian kecuali sudah selesai mengerjakan atau menekan tombol <strong>Keluar Ujian</strong>.
+      </p>
+      <div class="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs font-bold text-rose-300 mb-5">
+        Peringatan Pelanggaran Ke-<span id="modal-violation-num">1</span> dari 3 (3x pelanggaran otomatis mengakhiri ujian).
+      </div>
+      <button onclick="dismissAntiCheatModal()" class="w-full py-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-display font-black text-sm uppercase tracking-wider cursor-pointer">
+        Saya Mengerti, Kembali ke Ujian
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== EXIT EXAM CONFIRMATION MODAL ==================== -->
+  <div id="exit-exam-modal" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-surface border border-white/15 rounded-3xl p-6 text-center shadow-2xl">
+      <div class="text-4xl mb-3">⚠️</div>
+      <h3 class="font-display font-black text-xl text-white mb-2">Keluar dari Halaman Ujian?</h3>
+      <p class="text-xs sm:text-sm text-slate-400 mb-6">
+        Jika Anda keluar sekarang sebelum menekan tombol Selesai, jawaban Anda tidak akan tersimpan sebagai nilai akhir.
+      </p>
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="closeExitExamModal()" class="py-2.5 rounded-xl bg-surfaceElevated hover:bg-white/10 text-xs font-bold text-white cursor-pointer">
+          Batal, Lanjut Ujian
+        </button>
+        <button onclick="confirmExitLockedExam()" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-extrabold text-white cursor-pointer">
+          Ya, Keluar Ujian
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GENERAL TOAST NOTIFICATION ==================== -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-[70] hidden max-w-sm bg-surfaceElevated border border-limeNeon/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+    <span id="toast-icon" class="text-lg">⚡</span>
+    <span id="toast-text" class="text-xs sm:text-sm font-bold">Notifikasi</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    /* ==========================================================================
+       1. CURRICULUM, SIMULATIONS & DEFAULT DATA
+       ========================================================================== */
+    const MAIN_ADMIN_EMAIL = "fathur.otrik@guru.id";
+
+    const MATERI_DATA = [
+      {
+        id: 0,
+        badge: "Bab 1",
+        title: "Besaran, Satuan & Hukum Ohm",
+        icon: "📐",
+        summary: "Memahami besaran pokok kelistrikan (Arus, Tegangan, Hambatan, Daya) dalam sistem SI, konversi satuan metrik, serta penerapan Hukum Ohm.",
+        sections: [
+          {
+            heading: "Besaran & Satuan Standar Internasional (SI)",
+            body: "Setiap pengukuran dalam Dasar Listrik dan Elektronika mengacu pada satuan SI agar perhitungan teknis akurat dan seragam:",
+            table: [
+              ["Arus Listrik (I)", "Ampere (A)", "Aliran muatan listrik per satuan waktu (I = Q / t)"],
+              ["Tegangan Listrik (V / E)", "Volt (V)", "Beda potensial antara dua titik penghantar"],
+              ["Hambatan / Resistansi (R)", "Ohm (Ω)", "Kemampuan bahan menahan aliran arus listrik"],
+              ["Daya Listrik (P)", "Watt (W)", "Laju energi listrik yang diserap beban (P = V × I)"],
+              ["Energi Listrik (W)", "Joule (J) / kWh", "Pemakaian daya dalam selang waktu (W = P × t)"]
+            ]
+          },
+          {
+            heading: "Hukum Ohm (George Simon Ohm)",
+            body: "Kuat arus listrik yang mengalir pada suatu penghantar berbanding lurus dengan beda potensial (tegangan) di ujung-ujung penghantar dan berbanding terbalik dengan hambatannya (pada suhu konstan)."
+          }
+        ],
+        formula: "V = I × R   |   I = V / R   |   R = V / I   |   1 kV = 1.000 V",
+        example: "Contoh Soal: Beban listrik dengan hambatan 24 Ω dihubungkan ke sumber 12 Volt. Arus yang mengalir adalah I = 12 V / 24 Ω = 0,5 Ampere (500 mA).",
+        tool: "ohm-and-unit"
+      },
+      {
+        id: 1,
+        badge: "Bab 2",
+        title: "Komponen Pasif & Aktif Elektronika",
+        icon: "🎨",
+        summary: "Mengenal komponen pasif (Resistor, Kapasitor, Induktor), komponen aktif (Dioda, LED, Transistor), serta membaca kode warna resistor 4-gelang.",
+        sections: [
+          {
+            heading: "Komponen Pasif vs Komponen Aktif",
+            body: "• Komponen Pasif (tidak memerlukan catu daya eksternal untuk bekerja): Resistor (Ω), Kapasitor (F), dan Induktor (H).\n• Komponen Aktif (memerlukan sumber tegangan bias untuk beroperasi): Dioda penyearah, LED, Transistor BJT (NPN/PNP), dan IC."
+          },
+          {
+            heading: "Aturan Pembacaan Gelang Warna Resistor 4-Gelang",
+            body: "Gelang ke-1 menyatakan angka puluhan, gelang ke-2 angka satuan, gelang ke-3 faktor pengali (10ⁿ), dan gelang ke-4 menyatakan persentase toleransi (Emas ±5%, Perak ±10%)."
+          }
+        ],
+        formula: "R = (Gelang1 × 10 + Gelang2) × 10^(Gelang3) ± Toleransi",
+        example: "Contoh: Gelang Cokelat (1), Hitam (0), Merah (×10²), Emas (±5%) = 10 × 100 = 1.000 Ω atau 1 kΩ ±5%.",
+        tool: "resistor-decoder"
+      },
+      {
+        id: 2,
+        badge: "Bab 3",
+        title: "Rangkaian Listrik DC & Hukum Kirchhoff",
+        icon: "🔗",
+        summary: "Analisis rangkaian tertutup arus searah (DC) meliputi susunan Seri, Paralel, serta Hukum Arus Kirchhoff (KCL) dan Hukum Tegangan Kirchhoff (KVL).",
+        sections: [
+          {
+            heading: "Susunan Seri & Paralel",
+            body: "• Rangkaian Seri (Pembagi Tegangan): Arus sama di setiap titik (I_total = I₁ = I₂), tegangan terbagi (V_total = V₁ + V₂).\n• Rangkaian Paralel (Pembagi Arus): Tegangan sama di setiap cabang (V_total = V₁ = V₂), arus terbagi (I_total = I₁ + I₂)."
+          },
+          {
+            heading: "Hukum I & II Kirchhoff",
+            body: "• Hukum I Kirchhoff (KCL): Jumlah arus masuk ke titik simpul sama dengan jumlah arus yang keluar (Σ I masuk = Σ I keluar).\n• Hukum II Kirchhoff (KVL): Jumlah aljabar tegangan dalam satu lintasan tertutup (loop) sama dengan nol (Σ V = 0)."
+          }
+        ],
+        formula: "R_seri = R₁ + R₂ + R₃   |   1 / R_paralel = 1/R₁ + 1/R₂ + 1/R₃",
+        example: "Contoh Soal: Dua resistor 6 Ω dan 3 Ω dipasang paralel. Hambatan totalnya: Rp = (6 × 3) / (6 + 3) = 18 / 9 = 2 Ω.",
+        tool: "series-parallel-calc"
+      },
+      {
+        id: 3,
+        badge: "Bab 4",
+        title: "Kemagnetan & Induksi Elektromagnetik",
+        icon: "🧲",
+        summary: "Mempelajari medan magnet di sekitar penghantar berarus (Kaidah Tangan Kanan), Hukum Induksi Faraday, serta prinsip kerja transformator dan motor listrik.",
+        sections: [
+          {
+            heading: "Medan Magnet & Hukum Induksi Faraday",
+            body: "Arus listrik yang mengalir pada kumparan menghasilkan medan magnet (elektromagnet). Menurut Michael Faraday, perubahan fluks magnetik yang memotong kumparan membangkitkan Gaya Gerak Listrik (GGL) induksi."
+          },
+          {
+            heading: "Transformator (Trafo) & Motor Listrik",
+            body: "• Transformator: Memindahkan energi listrik AC antar kumparan primer dan sekunder melalui induksi elektromagnetik untuk menaikkan (Step-Up) atau menurunkan (Step-Down) tegangan.\n• Motor Listrik: Mengubah energi listrik menjadi energi gerak (mekanik) berdasarkan gaya Lorentz."
+          }
+        ],
+        formula: "ε = -N × (ΔΦ / Δt)   |   Vp / Vs = Np / Ns = Is / Ip",
+        example: "Contoh: Trafo step-down memiliki lilitan primer 1.000 lilitan dan sekunder 100 lilitan. Jika tegangan masuk 220V AC, maka tegangan keluar Vs = 220 × (100/1000) = 22 Volt.",
+        tool: null
+      },
+      {
+        id: 4,
+        badge: "Bab 5",
+        title: "Daya, Energi Listrik & Alat Ukur",
+        icon: "📟",
+        summary: "Perhitungan daya aktif (Watt), konsumsi energi listrik (kWh), serta prosedur pengukuran menggunakan Multimeter (AVO Meter) dan Osiloskop.",
+        sections: [
+          {
+            heading: "Daya & Energi Listrik",
+            body: "Daya listrik adalah laju penyerapan energi listrik oleh suatu beban (P = V × I = I² × R = V² / R). Energi listrik diukur dalam Joule atau kiloWatt-hour (kWh) untuk perhitungan tagihan listrik."
+          },
+          {
+            heading: "Prosedur Alat Ukur (Multimeter & Osiloskop)",
+            body: "• Voltmeter dipasang PARALEL terhadap beban.\n• Amperemeter dipasang SERI dengan beban.\n• Ohmmeter hanya digunakan saat rangkaian TIDAK BERTEGANGAN."
+          }
+        ],
+        formula: "P = V × I   |   W (kWh) = (P_watt × t_jam) / 1.000",
+        example: "Lampu 40 Watt menyala selama 10 jam mengonsumsi energi sebesar (40 × 10) / 1.000 = 0,4 kWh.",
+        tool: "energy-cost-calc"
+      },
+      {
+        id: 5,
+        badge: "Bab 6",
+        title: "K3 Kelistrikan & Instalasi Dasar",
+        icon: "🦺",
+        summary: "Standar Keselamatan dan Kesehatan Kerja (K3) bidang ketenagalistrikan, penggunaan APD, sistem pembumian (grounding), serta pengaman MCB dan ELCB.",
+        sections: [
+          {
+            heading: "Keselamatan Kerja & Alat Pelindung Diri (APD)",
+            body: "Bekerja pada instalasi listrik wajib menerapkan prosedur Lockout/Tagout (LOTO), menggunakan sarung tangan isolasi, sepatu safety berisolasi tinggi, serta perkakas berisolasi 1.000 V."
+          },
+          {
+            heading: "Sistem Pengaman Instalasi Dasar",
+            body: "• MCB (Miniature Circuit Breaker): Memutus rangkaian otomatis saat terjadi beban lebih (overload) maupun hubung singkat (short circuit).\n• ELCB (Earth Leakage Circuit Breaker): Mendeteksi kebocoran arus ke tanah untuk mencegah bahaya sengatan listrik pada manusia.\n• Grounding (Pembumian): Menyalurkan arus bocor langsung ke bumi."
+          }
+        ],
+        formula: "I_nominal_MCB ≥ 1,15 × I_beban_maksimum",
+        example: "Jika total arus beban rumah tangga adalah 5,2 Ampere, maka pengaman utama yang tepat adalah MCB 6 Ampere.",
+        tool: null
+      }
+    ];
+
+    const PHET_SIMULATIONS = [
+      {
+        id: "circuit-construction-kit-dc",
+        title: "Circuit Construction Kit: DC",
+        indoTitle: "Kit Konstruksi Sirkuit: DC",
+        category: "Rangkaian DC",
+        icon: "🔋",
+        url: "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_in.html",
+        guide: "Tarik komponen baterai, kabel, lampu, resistor, dan saklar untuk menyusun rangkaian seri maupun paralel."
+      },
+      {
+        id: "ohms-law",
+        title: "Ohm's Law",
+        indoTitle: "Hukum Ohm",
+        category: "Hukum Dasar",
+        icon: "📐",
+        url: "https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_in.html",
+        guide: "Geser pengatur tegangan (V) dan hambatan (R) untuk mengamati perubahan arus listrik pada persamaan V = I × R."
+      },
+      {
+        id: "resistance-in-a-wire",
+        title: "Resistance in a Wire",
+        indoTitle: "Hambatan dalam Kawat",
+        category: "Konduktor",
+        icon: "🧵",
+        url: "https://phet.colorado.edu/sims/html/resistance-in-a-wire/latest/resistance-in-a-wire_in.html",
+        guide: "Uji pengaruh hambat jenis (ρ), panjang kawat (L), dan luas penampang (A) terhadap nilai resistansi kawat."
+      },
+      {
+        id: "capacitor-lab-basics",
+        title: "Capacitor Lab: Basics",
+        indoTitle: "Lab Kapasitor: Dasar",
+        category: "Komponen Pasif",
+        icon: "⚡",
+        url: "https://phet.colorado.edu/sims/html/capacitor-lab-basics/latest/capacitor-lab-basics_in.html",
+        guide: "Amati penyimpanan muatan dan energi medan listrik pada keping sejajar kapasitor."
+      },
+      {
+        id: "faradays-law",
+        title: "Faraday's Law",
+        indoTitle: "Hukum Faraday",
+        category: "Elektromagnetik",
+        icon: "🧲",
+        url: "https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_in.html",
+        guide: "Gerakkan magnet batang keluar-masuk kumparan untuk membangkitkan tegangan induksi dan menyalakan lampu."
+      },
+      {
+        id: "charges-and-fields",
+        title: "Charges and Fields",
+        indoTitle: "Muatan dan Medan",
+        category: "Elektrostatis",
+        icon: "⚛️",
+        url: "https://phet.colorado.edu/sims/html/charges-and-fields/latest/charges-and-fields_in.html",
+        guide: "Tempatkan muatan positif dan negatif untuk memvisualisasikan arah garis medan listrik dan garis ekipotensial."
+      },
+      {
+        id: "john-travoltage",
+        title: "John Travoltage",
+        indoTitle: "Muatan Statis (John Travoltage)",
+        category: "Listrik Statis",
+        icon: "🧦",
+        url: "https://phet.colorado.edu/sims/html/john-travoltage/latest/john-travoltage_in.html",
+        guide: "Gesekkan kaki pada karpet untuk mengumpulkan muatan statis dan dekatkan tangan ke gagang pintu logam."
+      },
+      {
+        id: "magnets-and-electromagnets",
+        title: "Magnets and Electromagnets",
+        indoTitle: "Magnet & Elektromagnet",
+        category: "Kemagnetan",
+        icon: "🧭",
+        url: "https://phet.colorado.edu/sims/html/magnets-and-electromagnets/latest/magnets-and-electromagnets_in.html",
+        guide: "Amati interaksi kompas dengan magnet batang maupun kumparan berarus listrik DC."
+      }
+    ];
+
+    const DEFAULT_TUGAS = [
+      {
+        id: "tgs-1",
+        title: "Tugas 1: Analisis Rangkaian Seri & Paralel PhET DC",
+        deadline: "Jumat, 18 Desember 2026 • 23:59 WITA",
+        desc: "Gunakan simulasi PhET 'Circuit Construction Kit: DC' untuk merangkai 3 buah lampu secara seri dan paralel dengan baterai 9V. Ukur tegangan dan arus pada tiap lampu lalu unggah laporan PDF/link hasil praktikum.",
+        link: "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_in.html",
+        teacher: "Muh. Fathur Rahmat, S.Pd. Gr."
+      },
+      {
+        id: "tgs-2",
+        title: "Tugas 2: Perhitungan Kode Warna Resistor & Hukum Ohm",
+        deadline: "Senin, 21 Desember 2026 • 23:59 WITA",
+        desc: "Tentukan nilai resistansi dari 5 kombinasi warna gelang resistor dan hitung kuat arus yang mengalir apabila masing-masing resistor diberi tegangan 12 Volt.",
+        link: "",
+        teacher: "Muh. Fathur Rahmat, S.Pd. Gr."
+      }
+    ];
+
+    const DEFAULT_QUIZ_QUESTIONS = [
+      {
+        id: "q-1",
+        question: "Sebuah penghantar memiliki hambatan 15 Ω dan dihubungkan pada sumber tegangan 30 Volt. Berapakah kuat arus listrik yang mengalir pada penghantar tersebut?",
+        options: ["0,5 Ampere", "2,0 Ampere", "15 Ampere", "450 Ampere"],
+        answer: 1
+      },
+      {
+        id: "q-2",
+        question: "Resistor memiliki urutan gelang warna: Cokelat - Hitam - Merah - Emas. Nilai resistansi dan toleransi resistor tersebut adalah...",
+        options: ["100 Ω ± 5%", "1.000 Ω (1 kΩ) ± 5%", "10.000 Ω (10 kΩ) ± 10%", "120 Ω ± 5%"],
+        answer: 1
+      },
+      {
+        id: "q-3",
+        question: "Pada rangkaian listrik yang disusun secara PARALEL, besaran listrik yang bernilai sama besar pada setiap cabang adalah...",
+        options: ["Kuat arus listrik (I)", "Hambatan jenis (ρ)", "Tegangan listrik (V)", "Daya disipasi (P)"],
+        answer: 2
+      },
+      {
+        id: "q-4",
+        question: "Untuk mengukur besar tegangan listrik pada suatu beban menggunakan Multimeter (Voltmeter), pemasangan probe alat ukur yang benar adalah...",
+        options: ["Seri dengan beban", "Paralel dengan beban", "Memutus salah satu kabel beban", "Saat sumber daya dimatikan"],
+        answer: 1
+      },
+      {
+        id: "q-5",
+        question: "Komponen pengaman instalasi listrik yang berfungsi memutus arus otomatis ketika terjadi kebocoran arus ke tanah (sengatan listrik) adalah...",
+        options: ["Kapasitor", "ELCB (Earth Leakage Circuit Breaker)", "Transformator Step-Up", "Dioda Zener"],
+        answer: 1
+      }
+    ];
+
+    const DEFAULT_WA_GROUPS = [
+      {
+        id: "wa-1",
+        name: "Grup Diskusi Dasar Listrik X TITL",
+        desc: "Grup utama kelas O-Trik bersama Muh. Fathur Rahmat, S.Pd. Gr. untuk diskusi materi kelistrikan dan koordinasi belajar.",
+        members: "42 Anggota Aktif",
+        url: "https://chat.whatsapp.com/OTrikDiskusiDasarListrikXTITL"
+      },
+      {
+        id: "wa-2",
+        name: "Grup Info Tugas & Ujian",
+        desc: "Saluran pengingat jadwal pengumpulan tugas praktik, info kisi-kisi, dan jadwal pelaksanaan Penilaian Akhir Semester (PAS).",
+        members: "42 Anggota Aktif",
+        url: "https://chat.whatsapp.com/OTrikInfoTugasDanUjian"
+      },
+      {
+        id: "wa-3",
+        name: "Forum Tanya Jawab Praktikum",
+        desc: "Ruang konsultasi teknis perakitan rangkaian DC/AC, simulasi PhET Colorado, serta penggunaan Multimeter dan Osiloskop.",
+        members: "39 Anggota Aktif",
+        url: "https://chat.whatsapp.com/OTrikForumTanyaJawabPraktikum"
+      }
+    ];
+
+    /* ==========================================================================
+       2. LOCAL STORAGE PERSISTENCE & MAIN ADMIN ACCOUNT SETUP
+       ========================================================================== */
+    function loadStore(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveStore(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        console.warn("Storage warning:", e);
+      }
+    }
+
+    const MAIN_ADMIN_ACCOUNT = {
+      fullname: "Muh. Fathur Rahmat, S.Pd. Gr.",
+      username: "fathur",
+      email: "fathur.otrik@guru.id",
+      password: "OtrikGuru2026",
+      role: "guru",
+      isMainAdmin: true,
+      status: "approved",
+      identity: "Admin Utama • Guru Teknik Ketenagalistrikan",
+      createdAt: "Akun Sistem Utama"
+    };
+
+    let registeredUsers = loadStore("otrik_users", [MAIN_ADMIN_ACCOUNT]);
+    let currentUser = loadStore("otrik_current_user", null);
+
+    // Ensure main admin account fathur.otrik@guru.id always exists with full privileges & approved status
+    function ensureMainAdminIntegrity() {
+      const idx = registeredUsers.findIndex(
+        u => (u.email && u.email.toLowerCase() === MAIN_ADMIN_EMAIL) || u.username.toLowerCase() === "fathur"
+      );
+      if (idx === -1) {
+        registeredUsers.unshift({ ...MAIN_ADMIN_ACCOUNT });
+      } else {
+        registeredUsers[idx] = {
+          ...registeredUsers[idx],
+          fullname: MAIN_ADMIN_ACCOUNT.fullname,
+          username: MAIN_ADMIN_ACCOUNT.username,
+          email: MAIN_ADMIN_ACCOUNT.email,
+          password: MAIN_ADMIN_ACCOUNT.password,
+          role: "guru",
+          isMainAdmin: true,
+          status: "approved"
+        };
+      }
+      // Normalize legacy accounts without status
+      registeredUsers = registeredUsers.map(u => ({
+        ...u,
+        status: u.status || "approved",
+        isMainAdmin: Boolean(u.isMainAdmin || (u.email && u.email.toLowerCase() === MAIN_ADMIN_EMAIL))
+      }));
+      saveStore("otrik_users", registeredUsers);
+    }
+
+    ensureMainAdminIntegrity();
+
+    function isUserMainAdmin(user) {
+      if (!user) return false;
+      return Boolean(
+        user.isMainAdmin ||
+        (user.email && user.email.toLowerCase() === MAIN_ADMIN_EMAIL) ||
+        (user.username && user.username.toLowerCase() === "fathur")
+      );
+    }
+
+    function getPendingTeachers() {
+      return registeredUsers.filter(u => u.role === "guru" && u.status === "pending");
+    }
+
+    let tugasList = loadStore("otrik_tugas", DEFAULT_TUGAS);
+    let studentSubmissions = loadStore("otrik_submissions", []);
+    let quizQuestions = loadStore("otrik_quiz_questions", DEFAULT_QUIZ_QUESTIONS);
+    let examMeta = loadStore("otrik_exam_meta", {
+      title: "Penilaian Akhir Semester (PAS) — Dasar Listrik & Elektronika",
+      duration: 45
+    });
+    let uploadedHtml5Exam = loadStore("otrik_html5_exam", {
+      title: "Ujian Simulasi Praktik Rangkaian HTML5",
+      code: `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><style>body{font-family:sans-serif;background:#111827;color:#f9fafb;padding:24px;} .card{background:#1f2937;padding:20px;border-radius:16px;max-width:600px;margin:auto;} button{background:#a3ff12;color:#0c0d14;border:none;padding:10px 18px;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:12px;}</style></head><body><div class="card"><h2>⚡ Uji Kompetensi Praktik Rangkaian DC (HTML5)</h2><p>Sebuah sumber tegangan 24V dihubungkan seri dengan dua resistor masing-masing R1 = 4 Ω dan R2 = 8 Ω. Berapakah arus total dalam rangkaian?</p><label><input type="radio" name="q" value="2"> 2 Ampere</label><br><label><input type="radio" name="q" value="6"> 6 Ampere</label><br><label><input type="radio" name="q" value="3"> 3 Ampere</label><br><button onclick="cek()">Periksa Jawaban</button><p id="res" style="font-weight:bold;margin-top:12px;"></p></div><script>function cek(){const v=document.querySelector('input[name="q"]:checked');const r=document.getElementById('res');if(!v){r.textContent='Pilih jawaban terlebih dahulu!';return;}r.textContent=v.value==='2'?'✅ Benar! R_total = 4 + 8 = 12 Ω, sehingga I = 24V / 12Ω = 2 Ampere.':'❌ Kurang tepat. Hitung R_total = R1 + R2 terlebih dahulu.';}<\/script></body></html>`
+    });
+    let examResults = loadStore("otrik_exam_results", []);
+    let waGroups = loadStore("otrik_wa_groups", DEFAULT_WA_GROUPS);
+
+    let activeMateriIndex = 0;
+    let activeSimId = PHET_SIMULATIONS[0].id;
+
+    /* ==========================================================================
+       3. AUTHENTICATION, MAIN ADMIN APPROVAL & WELCOME ANIMATION
+       ========================================================================== */
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById("login-form");
+      const regForm = document.getElementById("register-form");
+      const btnLogin = document.getElementById("tab-login-btn");
+      const btnReg = document.getElementById("tab-register-btn");
+      hideAuthFeedback();
+
+      if (tab === "login") {
+        loginForm.classList.remove("hidden");
+        regForm.classList.add("hidden");
+        btnLogin.className = "py-2.5 rounded-xl text-sm font-extrabold transition bg-surfaceElevated text-limeNeon shadow cursor-pointer";
+        btnReg.className = "py-2.5 rounded-xl text-sm font-bold transition text-slate-400 hover:text-white cursor-pointer";
+      } else {
+        loginForm.classList.add("hidden");
+        regForm.classList.remove("hidden");
+        btnReg.className = "py-2.5 rounded-xl text-sm font-extrabold transition bg-surfaceElevated text-limeNeon shadow cursor-pointer";
+        btnLogin.className = "py-2.5 rounded-xl text-sm font-bold transition text-slate-400 hover:text-white cursor-pointer";
+        toggleRegRoleNote();
+      }
+    }
+
+    function toggleRegRoleNote() {
+      const role = document.querySelector('input[name="regRole"]:checked').value;
+      const label = document.getElementById("reg-identity-label");
+      const input = document.getElementById("reg-identity");
+      const note = document.getElementById("reg-guru-approval-note");
+      const submitBtn = document.getElementById("reg-submit-btn");
+
+      if (role === "guru") {
+        label.textContent = "NIP / Bidang Mata Pelajaran";
+        input.placeholder = "Contoh: Guru Dasar Listrik";
+        note.classList.remove("hidden");
+        submitBtn.textContent = "📨 Ajukan Pendaftaran Akun Guru";
+      } else {
+        label.textContent = "Kelas / Jurusan";
+        input.placeholder = "Contoh: X TITL 1";
+        note.classList.add("hidden");
+        submitBtn.textContent = "✨ Daftar & Masuk Sekarang";
+      }
+    }
+
+    function showAuthFeedback(msg, type = "error") {
+      const box = document.getElementById("auth-feedback");
+      box.innerHTML = msg;
+      box.classList.remove("hidden", "bg-rose-500/15", "border-rose-500/35", "text-rose-300", "bg-amber-500/15", "border-amber-500/35", "text-amber-200", "bg-emerald-500/15", "border-emerald-500/35", "text-emerald-200");
+      if (type === "pending") {
+        box.classList.add("bg-amber-500/15", "border", "border-amber-500/35", "text-amber-200");
+      } else if (type === "success") {
+        box.classList.add("bg-emerald-500/15", "border", "border-emerald-500/35", "text-emerald-200");
+      } else {
+        box.classList.add("bg-rose-500/15", "border", "border-rose-500/35", "text-rose-300");
+      }
+    }
+
+    function hideAuthFeedback() {
+      document.getElementById("auth-feedback").classList.add("hidden");
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const role = document.querySelector('input[name="loginRole"]:checked').value;
+      const identifier = document.getElementById("login-username").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value;
+
+      const found = registeredUsers.find(
+        u =>
+          ((u.username && u.username.toLowerCase() === identifier) ||
+            (u.email && u.email.toLowerCase() === identifier)) &&
+          u.password === password &&
+          u.role === role
+      );
+
+      if (!found) {
+        showAuthFeedback(`Akun ${role.toUpperCase()} tidak ditemukan atau kata sandi salah. Periksa kembali peran, email/username, dan kata sandi Anda.`);
+        return;
+      }
+
+      // Check teacher approval status
+      if (found.role === "guru" && !isUserMainAdmin(found)) {
+        if (found.status === "pending") {
+          showAuthFeedback(
+            `⏳ <strong>Menunggu Konfirmasi Admin Utama:</strong> Akun guru atas nama <strong>${found.fullname}</strong> belum dikonfirmasi oleh Admin Utama (<strong>Muh. Fathur Rahmat, S.Pd. Gr. / fathur.otrik@guru.id</strong>). Silakan hubungi Admin Utama untuk mengaktifkan akun Anda.`,
+            "pending"
+          );
+          return;
+        }
+        if (found.status === "rejected") {
+          showAuthFeedback(
+            `🚫 <strong>Pendaftaran Ditolak:</strong> Pengajuan akun guru atas nama <strong>${found.fullname}</strong> ditolak oleh Admin Utama (<strong>fathur.otrik@guru.id</strong>).`,
+            "error"
+          );
+          return;
+        }
+      }
+
+      completeAuthAndWelcome(found);
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const role = document.querySelector('input[name="regRole"]:checked').value;
+      const fullname = document.getElementById("reg-fullname").value.trim();
+      const email = document.getElementById("reg-email").value.trim().toLowerCase();
+      const username = document.getElementById("reg-username").value.trim().toLowerCase();
+      const identity = document.getElementById("reg-identity").value.trim();
+      const password = document.getElementById("reg-password").value;
+
+      if (registeredUsers.some(u => u.username.toLowerCase() === username || (u.email && u.email.toLowerCase() === email))) {
+        showAuthFeedback("Username atau email sudah terdaftar! Silakan gunakan email/username lain.");
+        return;
+      }
+
+      const nowStr = new Date().toLocaleString("id-ID", {
+        day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+
+      if (role === "guru") {
+        // Guru account MUST be confirmed by main admin fathur.otrik@guru.id before login
+        const pendingGuru = {
+          fullname,
+          email,
+          username,
+          password,
+          role: "guru",
+          isMainAdmin: false,
+          status: "pending",
+          identity,
+          createdAt: nowStr
+        };
+        registeredUsers.push(pendingGuru);
+        saveStore("otrik_users", registeredUsers);
+
+        document.getElementById("register-form").reset();
+        switchAuthTab("login");
+        document.querySelector('input[name="loginRole"][value="guru"]').checked = true;
+
+        showAuthFeedback(
+          `⏳ <strong>Pendaftaran Akun Guru Berhasil Dikirim!</strong><br>Akun guru atas nama <strong>${fullname}</strong> (${email}) saat ini berstatus <strong>Menunggu Konfirmasi</strong>. Anda baru dapat masuk setelah dikonfirmasi oleh akun Admin Utama <strong>Muh. Fathur Rahmat, S.Pd. Gr. (fathur.otrik@guru.id)</strong>.`,
+          "pending"
+        );
+        return;
+      }
+
+      // Siswa account is immediately approved
+      const newSiswa = {
+        fullname,
+        email,
+        username,
+        password,
+        role: "siswa",
+        isMainAdmin: false,
+        status: "approved",
+        identity,
+        createdAt: nowStr
+      };
+      registeredUsers.push(newSiswa);
+      saveStore("otrik_users", registeredUsers);
+      completeAuthAndWelcome(newSiswa);
+    }
+
+    function completeAuthAndWelcome(user) {
+      currentUser = user;
+      saveStore("otrik_current_user", user);
+      hideAuthFeedback();
+
+      const isAdmin = isUserMainAdmin(user);
+      const overlay = document.getElementById("welcome-overlay");
+      const titleEl = document.getElementById("welcome-user-title");
+      const badgeEl = document.getElementById("welcome-role-badge");
+      const subtitleEl = document.getElementById("welcome-subtitle");
+      const barEl = document.getElementById("welcome-progress-bar");
+
+      titleEl.textContent = `Selamat Datang, ${user.fullname}!`;
+
+      if (isAdmin) {
+        badgeEl.textContent = "👑 GURU & ADMIN UTAMA";
+        badgeEl.className = "absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1 rounded-full bg-amber-400 text-void text-xs font-black uppercase tracking-wider border-2 border-void shadow-lg";
+        subtitleEl.textContent = "Otoritas Admin Utama aktif. Menyiapkan ruang kendali pembelajaran O-Trik...";
+      } else if (user.role === "guru") {
+        badgeEl.textContent = `👨‍🏫 GURU • ${user.identity}`;
+        badgeEl.className = "absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1 rounded-full bg-violetPromo text-white text-xs font-black uppercase tracking-wider border-2 border-void shadow-lg";
+        subtitleEl.textContent = "Menyiapkan ruang pengajar interaktif O-Trik (Ondekiken Elektrik)...";
+      } else {
+        badgeEl.textContent = `🎓 SISWA • ${user.identity}`;
+        badgeEl.className = "absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1 rounded-full bg-violetPromo text-white text-xs font-black uppercase tracking-wider border-2 border-void shadow-lg";
+        subtitleEl.textContent = "Menyiapkan laboratorium kelistrikan interaktif O-Trik untuk Anda...";
+      }
+
+      overlay.classList.remove("hidden");
+      barEl.style.width = "0%";
+      setTimeout(() => { barEl.style.width = "100%"; }, 60);
+
+      setTimeout(() => {
+        overlay.classList.add("hidden");
+        document.getElementById("auth-view").classList.add("hidden");
+        document.getElementById("app-shell").classList.remove("hidden");
+        initializeAppForUser();
+      }, 1450);
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem("otrik_current_user");
+      document.getElementById("app-shell").classList.add("hidden");
+      document.getElementById("auth-view").classList.remove("hidden");
+      document.getElementById("login-password").value = "";
+      showToast("Anda telah keluar dari O-Trik.", "👋");
+    }
+
+    /* ==========================================================================
+       4. MAIN ADMIN APPROVAL LOGIC (fathur.otrik@guru.id)
+       ========================================================================== */
+    function approveTeacherAccount(username) {
+      if (!isUserMainAdmin(currentUser)) return;
+      const idx = registeredUsers.findIndex(u => u.username === username && u.role === "guru");
+      if (idx === -1) return;
+
+      registeredUsers[idx].status = "approved";
+      saveStore("otrik_users", registeredUsers);
+      updateAdminIndicators();
+      renderAdminSection();
+      showToast(`Akun guru ${registeredUsers[idx].fullname} berhasil dikonfirmasi & diaktifkan!`, "✅");
+    }
+
+    function rejectTeacherAccount(username) {
+      if (!isUserMainAdmin(currentUser)) return;
+      const idx = registeredUsers.findIndex(u => u.username === username && u.role === "guru" && !isUserMainAdmin(u));
+      if (idx === -1) return;
+
+      registeredUsers[idx].status = "rejected";
+      saveStore("otrik_users", registeredUsers);
+      updateAdminIndicators();
+      renderAdminSection();
+      showToast(`Pengajuan akun guru ${registeredUsers[idx].fullname} telah ditolak.`, "🚫");
+    }
+
+    function updateAdminIndicators() {
+      const isAdmin = isUserMainAdmin(currentUser);
+      const pendingList = getPendingTeachers();
+      const pendingCount = pendingList.length;
+
+      const headerAdminBtn = document.getElementById("header-admin-btn");
+      const sidebarAdminNav = document.getElementById("sidebar-admin-nav");
+      const homeAdminBanner = document.getElementById("home-admin-pending-banner");
+      const notifBadge = document.getElementById("notif-badge");
+
+      if (isAdmin) {
+        headerAdminBtn.classList.remove("hidden");
+        headerAdminBtn.classList.add("flex");
+        sidebarAdminNav.classList.remove("hidden");
+        sidebarAdminNav.classList.add("flex");
+
+        document.getElementById("header-pending-count").textContent = pendingCount;
+        document.getElementById("sidebar-pending-badge").textContent = pendingCount;
+
+        if (pendingCount > 0) {
+          homeAdminBanner.classList.remove("hidden");
+          document.getElementById("home-pending-pill").textContent = `${pendingCount} Menunggu`;
+          document.getElementById("home-pending-text").textContent = `Terdapat ${pendingCount} pendaftaran akun Guru baru (${pendingList.map(p => p.fullname).join(", ")}) yang menunggu konfirmasi Anda.`;
+          notifBadge.textContent = pendingCount;
+        } else {
+          homeAdminBanner.classList.add("hidden");
+          notifBadge.textContent = tugasList.length;
+        }
+      } else {
+        headerAdminBtn.classList.add("hidden");
+        headerAdminBtn.classList.remove("flex");
+        sidebarAdminNav.classList.add("hidden");
+        sidebarAdminNav.classList.remove("flex");
+        homeAdminBanner.classList.add("hidden");
+        notifBadge.textContent = tugasList.length;
+      }
+    }
+
+    function handleNotificationBellClick() {
+      if (isUserMainAdmin(currentUser) && getPendingTeachers().length > 0) {
+        navigateTo("admin");
+      } else {
+        navigateTo("tugas");
+      }
+    }
+
+    function renderAdminSection() {
+      if (!isUserMainAdmin(currentUser)) return;
+
+      const allTeachers = registeredUsers.filter(u => u.role === "guru");
+      const approvedTeachers = allTeachers.filter(u => u.status === "approved");
+      const pendingTeachers = allTeachers.filter(u => u.status === "pending");
+      const students = registeredUsers.filter(u => u.role === "siswa");
+
+      document.getElementById("stat-approved-teachers").textContent = approvedTeachers.length;
+      document.getElementById("stat-pending-teachers").textContent = pendingTeachers.length;
+      document.getElementById("stat-registered-students").textContent = students.length;
+      document.getElementById("pending-list-badge").textContent = `${pendingTeachers.length} Pengajuan`;
+
+      const pendingContainer = document.getElementById("pending-teachers-container");
+      if (pendingTeachers.length === 0) {
+        pendingContainer.innerHTML = `
+          <div class="p-6 rounded-2xl bg-void border border-white/5 text-center text-xs sm:text-sm text-slate-400">
+            ✨ Tidak ada pengajuan akun guru yang menunggu konfirmasi saat ini.
+          </div>
+        `;
+      } else {
+        pendingContainer.innerHTML = pendingTeachers.map(t => `
+          <div class="p-4 rounded-2xl bg-void border border-amber-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-display font-black text-base text-white">${t.fullname}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-black uppercase">Menunggu Konfirmasi</span>
+              </div>
+              <div class="text-xs text-slate-300">
+                Email: <span class="text-cyan-300 font-bold">${t.email || "-"}</span> • Username: <span class="font-mono text-slate-200">${t.username}</span>
+              </div>
+              <div class="text-[11px] text-slate-400">
+                Bidang: ${t.identity || "Guru"} • Waktu Daftar: ${t.createdAt || "Baru saja"}
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button onclick="approveTeacherAccount('${t.username}')" class="px-4 py-2.5 rounded-xl btn-lime text-xs font-extrabold cursor-pointer">
+                ✅ Konfirmasi / Setujui
+              </button>
+              <button onclick="rejectTeacherAccount('${t.username}')" class="px-3.5 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/40 text-xs font-extrabold transition cursor-pointer">
+                ✕ Tolak
+              </button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const tableWrapper = document.getElementById("all-teachers-table-wrapper");
+      tableWrapper.innerHTML = `
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-white/10 text-slate-400 uppercase">
+              <th class="py-2.5 px-3">Nama Guru</th>
+              <th class="py-2.5 px-3">Email & Username</th>
+              <th class="py-2.5 px-3">Keterangan</th>
+              <th class="py-2.5 px-3">Status</th>
+              <th class="py-2.5 px-3 text-right">Tindakan Admin</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            ${allTeachers.map(t => {
+              const mainAdm = isUserMainAdmin(t);
+              let statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-extrabold">Aktif</span>`;
+              if (t.status === "pending") statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-extrabold">Pending</span>`;
+              if (t.status === "rejected") statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 font-extrabold">Ditolak</span>`;
+
+              return `
+                <tr>
+                  <td class="py-3 px-3 font-extrabold text-white">
+                    ${t.fullname}
+                    ${mainAdm ? `<span class="ml-1.5 px-2 py-0.5 rounded-md bg-amber-400 text-void text-[10px] font-black uppercase">Admin Utama</span>` : ""}
+                  </td>
+                  <td class="py-3 px-3 text-slate-300">${t.email || "-"} <span class="text-slate-500">(${t.username})</span></td>
+                  <td class="py-3 px-3 text-slate-400">${t.identity || "-"}</td>
+                  <td class="py-3 px-3">${statusBadge}</td>
+                  <td class="py-3 px-3 text-right">
+                    ${mainAdm
+                      ? `<span class="text-[11px] font-bold text-amber-300">🔒 Akun Admin Utama Permanen</span>`
+                      : t.status !== "approved"
+                        ? `<button onclick="approveTeacherAccount('${t.username}')" class="px-3 py-1.5 rounded-lg btn-lime text-[11px] font-extrabold cursor-pointer">Aktifkan Akun</button>`
+                        : `<button onclick="rejectTeacherAccount('${t.username}')" class="px-3 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-[11px] font-bold transition cursor-pointer">Nonaktifkan</button>`
+                    }
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    /* ==========================================================================
+       5. DASHBOARD INITIALIZATION & NAVIGATION
+       ========================================================================== */
+    function initializeAppForUser() {
+      if (!currentUser) return;
+      const isGuru = currentUser.role === "guru";
+      const isAdmin = isUserMainAdmin(currentUser);
+
+      document.getElementById("header-user-name").textContent = currentUser.fullname;
+
+      if (isAdmin) {
+        document.getElementById("header-user-role").textContent = "ADMIN UTAMA & GURU";
+        document.getElementById("header-user-role").className = "text-[10px] font-black text-amber-300 uppercase";
+        document.getElementById("header-role-icon").textContent = "👑";
+        document.getElementById("banner-role-tag").textContent = `👑 Admin Utama: ${currentUser.fullname}`;
+        document.getElementById("sidebar-footer-role").textContent = "Admin Utama O-Trik";
+      } else if (isGuru) {
+        document.getElementById("header-user-role").textContent = `GURU • ${currentUser.identity}`;
+        document.getElementById("header-user-role").className = "text-[10px] font-bold text-limeNeon uppercase";
+        document.getElementById("header-role-icon").textContent = "👨‍🏫";
+        document.getElementById("banner-role-tag").textContent = `👨‍🏫 Pengajar: ${currentUser.fullname}`;
+        document.getElementById("sidebar-footer-role").textContent = "Mode Guru Aktif";
+      } else {
+        document.getElementById("header-user-role").textContent = `SISWA • ${currentUser.identity}`;
+        document.getElementById("header-user-role").className = "text-[10px] font-bold text-limeNeon uppercase";
+        document.getElementById("header-role-icon").textContent = "🎓";
+        document.getElementById("banner-role-tag").textContent = `🎓 Siswa: ${currentUser.fullname}`;
+        document.getElementById("sidebar-footer-role").textContent = "Mode Siswa Aktif";
+      }
+
+      updateAdminIndicators();
+      renderMateriTabs();
+      renderMateriContent(activeMateriIndex);
+      renderPhetGrid();
+      renderTugasSection();
+      renderUjianSection();
+      renderKomunitasSection();
+      if (isAdmin) renderAdminSection();
+
+      navigateTo("home");
+    }
+
+    function navigateTo(sectionName) {
+      if (sectionName === "admin" && !isUserMainAdmin(currentUser)) {
+        showToast("Akses ditolak: Hanya Admin Utama (fathur.otrik@guru.id) yang dapat membuka panel ini.", "🚫");
+        return;
+      }
+
+      const sections = ["home", "admin", "materi", "simulasi", "tugas", "ujian", "komunitas"];
+      sections.forEach(sec => {
+        const el = document.getElementById(`section-${sec}`);
+        if (el) el.classList.add("hidden");
+      });
+
+      const target = document.getElementById(`section-${sectionName}`);
+      if (target) target.classList.remove("hidden");
+
+      // Highlight active sidebar button
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        if (btn.getAttribute("data-nav") === sectionName) {
+          btn.classList.add("bg-surfaceElevated", "text-limeNeon");
+          btn.classList.remove("text-slate-400");
+        } else {
+          btn.classList.remove("bg-surfaceElevated", "text-limeNeon");
+          if (btn.getAttribute("data-nav") !== "admin") {
+            btn.classList.add("text-slate-400");
+          }
+        }
+      });
+
+      // Close mobile sidebar if open
+      const sidebar = document.getElementById("left-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      sidebar.classList.add("-translate-x-full");
+      backdrop.classList.add("hidden");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById("left-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      sidebar.classList.toggle("-translate-x-full");
+      backdrop.classList.toggle("hidden");
+    }
+
+    function handleGlobalSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return;
+      const mIdx = MATERI_DATA.findIndex(m => m.title.toLowerCase().includes(q) || m.summary.toLowerCase().includes(q));
+      if (mIdx !== -1) {
+        openMateriDirect(mIdx);
+        return;
+      }
+      const sim = PHET_SIMULATIONS.find(s => s.title.toLowerCase().includes(q) || s.indoTitle.toLowerCase().includes(q));
+      if (sim) {
+        openSimulasiDirect(sim.id);
+      }
+    }
+
+    /* ==========================================================================
+       6. MENU 1: MATERI INTERAKTIF & KALKULATOR PRAKTIKUM
+       ========================================================================== */
+    function openMateriDirect(index) {
+      activeMateriIndex = index;
+      navigateTo("materi");
+      renderMateriTabs();
+      renderMateriContent(index);
+    }
+
+    function renderMateriTabs() {
+      const container = document.getElementById("materi-submenu-tabs");
+      container.innerHTML = MATERI_DATA.map((item, idx) => {
+        const isActive = idx === activeMateriIndex;
+        return `
+          <button onclick="selectMateriSubmenu(${idx})"
+            class="p-4 rounded-2xl border text-left transition flex items-center gap-3.5 cursor-pointer ${
+              isActive
+                ? "bg-gradient-to-r from-[#1A2942] to-surfaceElevated border-limeNeon shadow-lg shadow-limeNeon/10"
+                : "bg-surface hover:bg-surfaceHover border-white/10"
+            }">
+            <div class="w-11 h-11 rounded-xl ${isActive ? "bg-limeNeon text-void" : "bg-void text-white"} flex items-center justify-center text-xl shrink-0 font-bold">
+              ${item.icon}
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-black uppercase tracking-wider ${isActive ? "text-limeNeon" : "text-cyan-400"}">${item.badge}</div>
+              <div class="font-display font-extrabold text-sm text-white truncate">${item.title}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectMateriSubmenu(idx) {
+      activeMateriIndex = idx;
+      renderMateriTabs();
+      renderMateriContent(idx);
+    }
+
+    function renderMateriContent(idx) {
+      const m = MATERI_DATA[idx];
+      const viewer = document.getElementById("materi-content-viewer");
+
+      let sectionsHtml = m.sections.map(sec => {
+        let tableHtml = "";
+        if (sec.table) {
+          tableHtml = `
+            <div class="overflow-x-auto mt-3 rounded-2xl border border-white/10">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-void text-limeNeon uppercase text-[11px]">
+                  <tr>
+                    <th class="py-2.5 px-4">Besaran Listrik</th>
+                    <th class="py-2.5 px-4">Satuan SI</th>
+                    <th class="py-2.5 px-4">Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5 bg-void/40">
+                  ${sec.table.map(row => `
+                    <tr>
+                      <td class="py-2.5 px-4 font-bold text-white">${row[0]}</td>
+                      <td class="py-2.5 px-4 font-mono text-cyan-300 font-bold">${row[1]}</td>
+                      <td class="py-2.5 px-4 text-slate-300">${row[2]}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+        return `
+          <div class="space-y-2">
+            <h3 class="font-display font-extrabold text-base sm:text-lg text-cyan-300">${sec.heading}</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line">${sec.body}</p>
+            ${tableHtml}
+          </div>
+        `;
+      }).join("");
+
+      let interactiveToolHtml = renderMateriInteractiveTool(m.tool);
+
+      viewer.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl">${m.icon}</span>
+              <div>
+                <span class="px-2.5 py-0.5 rounded-md bg-limeNeon/15 text-limeNeon text-xs font-black uppercase">${m.badge}</span>
+                <h2 class="font-display font-black text-xl sm:text-2xl text-white mt-0.5">${m.title}</h2>
+              </div>
+            </div>
+            <button onclick="navigateTo('simulasi')" class="px-4 py-2 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/30 text-pink-300 text-xs font-extrabold cursor-pointer">
+              ⚡ Uji di Simulasi PhET →
+            </button>
+          </div>
+
+          <p class="text-sm text-slate-300 bg-void/70 p-4 rounded-2xl border border-white/5 leading-relaxed">
+            ${m.summary}
+          </p>
+
+          <div class="space-y-5">${sectionsHtml}</div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-[#101A2E] border border-cyan-500/25">
+              <div class="text-[11px] font-black uppercase tracking-wider text-cyan-400 mb-1">Rumus Utama</div>
+              <div class="font-mono text-sm sm:text-base font-bold text-white">${m.formula}</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#16221B] border border-emerald-500/25">
+              <div class="text-[11px] font-black uppercase tracking-wider text-emerald-400 mb-1">Contoh Penerapan</div>
+              <div class="text-xs sm:text-sm text-slate-200 leading-relaxed">${m.example}</div>
+            </div>
+          </div>
+
+          ${interactiveToolHtml}
+        </div>
+      `;
+    }
+
+    function renderMateriInteractiveTool(toolType) {
+      if (toolType === "ohm-and-unit") {
+        return `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Kalkulator Hukum Ohm -->
+            <div class="p-5 rounded-2xl bg-void border border-limeNeon/30 space-y-3">
+              <h4 class="font-display font-black text-sm sm:text-base text-limeNeon">🧮 Kalkulator Hukum Ohm (V = I × R)</h4>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-300 mb-1">Tegangan V (Volt)</label>
+                  <input type="number" id="calc-ohm-v" value="12" oninput="calcOhmTool()" class="w-full px-3 py-2 rounded-xl bg-surface border border-white/10 text-sm font-bold text-white">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-300 mb-1">Hambatan R (Ohm / Ω)</label>
+                  <input type="number" id="calc-ohm-r" value="24" min="0.1" step="0.1" oninput="calcOhmTool()" class="w-full px-3 py-2 rounded-xl bg-surface border border-white/10 text-sm font-bold text-white">
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-surfaceElevated border border-limeNeon/40 flex items-center justify-between">
+                <span class="text-xs text-slate-400">Hasil Arus Listrik (I):</span>
+                <span id="calc-ohm-result" class="font-display font-black text-base text-limeNeon">0.50 Ampere</span>
+              </div>
+            </div>
+
+            <!-- Konverter Satuan Kelistrikan -->
+            <div class="p-5 rounded-2xl bg-void border border-purple-400/30 space-y-3">
+              <h4 class="font-display font-black text-sm sm:text-base text-purple-300">📏 Konverter Satuan Kelistrikan</h4>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Nilai dalam Kilo (kV / kΩ / kW)</label>
+                <input type="number" id="unit-kilo-val" value="4.7" step="0.1" oninput="calcUnitConverter()" class="w-full px-3 py-2 rounded-xl bg-surface border border-white/10 text-sm font-bold text-white">
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="p-2.5 rounded-xl bg-surfaceElevated text-center">
+                  <div class="text-[10px] text-slate-400">Satuan Dasar (V / Ω / W)</div>
+                  <div id="unit-base-out" class="font-display font-black text-sm text-limeNeon">4,700</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-surfaceElevated text-center">
+                  <div class="text-[10px] text-slate-400">Satuan Mili (mV / mΩ / mW)</div>
+                  <div id="unit-mili-out" class="font-display font-black text-sm text-cyan-300">4,700,000</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (toolType === "resistor-decoder") {
+        const colors = [
+          { name: "Hitam (0)", val: 0, mult: 1, hex: "#111827" },
+          { name: "Cokelat (1)", val: 1, mult: 10, hex: "#78350F" },
+          { name: "Merah (2)", val: 2, mult: 100, hex: "#DC2626" },
+          { name: "Oranye (3)", val: 3, mult: 1000, hex: "#F97316" },
+          { name: "Kuning (4)", val: 4, mult: 10000, hex: "#EAB308" },
+          { name: "Hijau (5)", val: 5, mult: 100000, hex: "#16A34A" },
+          { name: "Biru (6)", val: 6, mult: 1000000, hex: "#2563EB" },
+          { name: "Ungu (7)", val: 7, mult: 10000000, hex: "#9333EA" }
+        ];
+        return `
+          <div class="p-5 rounded-2xl bg-void border border-amber-400/30 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-display font-black text-base text-amber-300">🎨 Dekoder Visual Kode Warna Resistor 4-Gelang</h4>
+              <div class="flex items-center">
+                <div class="w-6 h-1 bg-slate-400"></div>
+                <div class="w-36 h-9 rounded-lg bg-[#E5C697] border border-amber-900/40 flex items-center justify-around px-3 shadow-inner">
+                  <span id="vis-band-1" class="w-2.5 h-full" style="background:#78350F"></span>
+                  <span id="vis-band-2" class="w-2.5 h-full" style="background:#111827"></span>
+                  <span id="vis-band-3" class="w-2.5 h-full" style="background:#DC2626"></span>
+                  <span id="vis-band-4" class="w-2.5 h-full ml-2" style="background:#EAB308"></span>
+                </div>
+                <div class="w-6 h-1 bg-slate-400"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Gelang 1 (Angka 1)</label>
+                <select id="res-b1" onchange="calcResistorColor()" class="w-full px-3 py-2 rounded-xl bg-surface border border-white/10 text-xs font-bold text-white">
+                  ${colors.slice(1).map(c => `<option value="${c.val}" data-hex="${c.hex}">${c.name}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Gelang 2 (Angka 2)</label>
+                <select id="res-b2" onchange="calcResistorColor()" class="w-full px-3 py-2 rounded-xl bg-surface border border-white/10 text-xs font-bold text-white">
+                  ${colors.map(c => `<option value="${c.val}" data-hex="${c.hex}">${c.name}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Gelang 3 (Pengali)</label>
+                <select id="res-b3" onchange="calcResistorColor()" class="w-full px-3 py-2 rounded-xl bg-surface border border-white/10 text-xs font-bold text-white">
+                  ${colors.map((c, i) => `<option value="${c.mult}" data-hex="${c.hex}" ${i === 2 ? "selected" : ""}>${c.name.split(" ")[0]} (×10^${i})</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Gelang 4 (Toleransi)</label>
+                <select id="res-b4" onchange="calcResistorColor()" class="w-full px-3 py-2 rounded-xl bg-surface border border-white/10 text-xs font-bold text-white">
+                  <option value="±5%" data-hex="#EAB308">Emas (±5%)</option>
+                  <option value="±10%" data-hex="#94A3B8">Perak (±10%)</option>
+                  <option value="±1%" data-hex="#78350F">Cokelat (±1%)</option>
+                </select>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-surfaceElevated border border-amber-400/30 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-300">Nilai Resistansi Terbaca:</span>
+              <span id="res-color-output" class="font-display font-black text-lg text-limeNeon">1.000 Ω (1 kΩ) ±5%</span>
+            </div>
+          </div>
+        `;
+      }
+
+      if (toolType === "series-parallel-calc") {
+        return `
+          <div class="p-5 rounded-2xl bg-void border border-cyan-400/30 space-y-4">
+            <h4 class="font-display font-black text-base text-cyan-300">🔗 Kalkulator Hambatan Pengganti Seri & Paralel</h4>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Resistor R₁ (Ω)</label>
+                <input type="number" id="sp-r1" value="6" min="0.1" step="0.1" oninput="calcSeriesParallel()" class="w-full px-3 py-2 rounded-xl bg-surface border border-white/10 text-sm font-bold text-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Resistor R₂ (Ω)</label>
+                <input type="number" id="sp-r2" value="3" min="0.1" step="0.1" oninput="calcSeriesParallel()" class="w-full px-3 py-2 rounded-xl bg-surface border border-white/10 text-sm font-bold text-white">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-surfaceElevated border border-white/10 flex justify-between items-center">
+                <span class="text-xs text-slate-300">Total Seri (R₁ + R₂):</span>
+                <span id="sp-out-seri" class="font-display font-black text-base text-limeNeon">9.00 Ω</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-surfaceElevated border border-white/10 flex justify-between items-center">
+                <span class="text-xs text-slate-300">Total Paralel:</span>
+                <span id="sp-out-paralel" class="font-display font-black text-base text-cyan-300">2.00 Ω</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (toolType === "energy-cost-calc") {
+        return `
+          <div class="p-5 rounded-2xl bg-void border border-emerald-400/30 space-y-4">
+            <h4 class="font-display font-black text-base text-emerald-300">📟 Kalkulator Energi & Biaya Listrik (kWh)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Daya Beban P (Watt)</label>
+                <input type="number" id="en-watt" value="450" oninput="calcEnergyCost()" class="w-full px-3 py-2 rounded-xl bg-surface border border-white/10 text-sm font-bold text-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Lama Pemakaian (Jam/Hari)</label>
+                <input type="number" id="en-hours" value="8" oninput="calcEnergyCost()" class="w-full px-3 py-2 rounded-xl bg-surface border border-white/10 text-sm font-bold text-white">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-1">Tarif Dasar (Rp / kWh)</label>
+                <input type="number" id="en-rate" value="1444" oninput="calcEnergyCost()" class="w-full px-3 py-2 rounded-xl bg-surface border border-white/10 text-sm font-bold text-white">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-surfaceElevated flex justify-between items-center">
+                <span class="text-xs text-slate-300">Energi Harian:</span>
+                <span id="en-out-kwh" class="font-display font-black text-base text-cyan-300">3.60 kWh</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-surfaceElevated flex justify-between items-center">
+                <span class="text-xs text-slate-300">Estimasi Biaya (30 Hari):</span>
+                <span id="en-out-cost" class="font-display font-black text-base text-limeNeon">Rp 155.952</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return "";
+    }
+
+    function calcOhmTool() {
+      const v = parseFloat(document.getElementById("calc-ohm-v").value) || 0;
+      const r = parseFloat(document.getElementById("calc-ohm-r").value) || 1;
+      const i = v / r;
+      document.getElementById("calc-ohm-result").textContent = `${i.toFixed(2)} Ampere (${(i * 1000).toFixed(0)} mA)`;
+    }
+
+    function calcUnitConverter() {
+      const k = parseFloat(document.getElementById("unit-kilo-val").value) || 0;
+      document.getElementById("unit-base-out").textContent = (k * 1000).toLocaleString("id-ID");
+      document.getElementById("unit-mili-out").textContent = (k * 1000000).toLocaleString("id-ID");
+    }
+
+    function calcResistorColor() {
+      const sel1 = document.getElementById("res-b1");
+      const sel2 = document.getElementById("res-b2");
+      const sel3 = document.getElementById("res-b3");
+      const sel4 = document.getElementById("res-b4");
+
+      const b1 = parseInt(sel1.value);
+      const b2 = parseInt(sel2.value);
+      const mult = parseInt(sel3.value);
+      const tol = sel4.value;
+
+      const vb1 = document.getElementById("vis-band-1");
+      const vb2 = document.getElementById("vis-band-2");
+      const vb3 = document.getElementById("vis-band-3");
+      const vb4 = document.getElementById("vis-band-4");
+      if (vb1) vb1.style.background = sel1.options[sel1.selectedIndex].getAttribute("data-hex");
+      if (vb2) vb2.style.background = sel2.options[sel2.selectedIndex].getAttribute("data-hex");
+      if (vb3) vb3.style.background = sel3.options[sel3.selectedIndex].getAttribute("data-hex");
+      if (vb4) vb4.style.background = sel4.options[sel4.selectedIndex].getAttribute("data-hex");
+
+      const total = (b1 * 10 + b2) * mult;
+      let formatted = `${total.toLocaleString("id-ID")} Ω`;
+      if (total >= 1000000) formatted += ` (${(total / 1000000).toFixed(2)} MΩ)`;
+      else if (total >= 1000) formatted += ` (${(total / 1000).toFixed(2)} kΩ)`;
+      document.getElementById("res-color-output").textContent = `${formatted} ${tol}`;
+    }
+
+    function calcSeriesParallel() {
+      const r1 = parseFloat(document.getElementById("sp-r1").value) || 0.1;
+      const r2 = parseFloat(document.getElementById("sp-r2").value) || 0.1;
+      const rSeri = r1 + r2;
+      const rParalel = (r1 * r2) / (r1 + r2);
+      document.getElementById("sp-out-seri").textContent = `${rSeri.toFixed(2)} Ω`;
+      document.getElementById("sp-out-paralel").textContent = `${rParalel.toFixed(2)} Ω`;
+    }
+
+    function calcEnergyCost() {
+      const w = parseFloat(document.getElementById("en-watt").value) || 0;
+      const h = parseFloat(document.getElementById("en-hours").value) || 0;
+      const rate = parseFloat(document.getElementById("en-rate").value) || 0;
+      const kwhDaily = (w * h) / 1000;
+      const monthlyCost = kwhDaily * 30 * rate;
+      document.getElementById("en-out-kwh").textContent = `${kwhDaily.toFixed(2)} kWh`;
+      document.getElementById("en-out-cost").textContent = `Rp ${Math.round(monthlyCost).toLocaleString("id-ID")}`;
+    }
+
+    /* ==========================================================================
+       7. MENU 2: SIMULASI PHET COLORADO
+       ========================================================================== */
+    function openSimulasiDirect(simId) {
+      navigateTo("simulasi");
+      loadPhetSimulation(simId);
+    }
+
+    function renderPhetGrid() {
+      const grid = document.getElementById("phet-sim-grid");
+      grid.innerHTML = PHET_SIMULATIONS.map(sim => {
+        const isSelected = sim.id === activeSimId;
+        return `
+          <div onclick="loadPhetSimulation('${sim.id}')"
+            class="bento-card rounded-2xl p-4 border cursor-pointer flex flex-col justify-between ${
+              isSelected
+                ? "bg-gradient-to-br from-[#29173B] to-surfaceElevated border-limeNeon"
+                : "bg-surface border-white/10"
+            }">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-0.5 rounded-md bg-pink-500/15 text-pink-300 text-[10px] font-extrabold uppercase">${sim.category}</span>
+                <span class="text-2xl">${sim.icon}</span>
+              </div>
+              <h4 class="font-display font-black text-sm text-white leading-snug">${sim.indoTitle}</h4>
+              <p class="text-[11px] text-slate-400 mt-0.5">${sim.title}</p>
+            </div>
+            <button class="mt-4 w-full py-2 rounded-xl text-xs font-extrabold transition ${
+              isSelected ? "bg-limeNeon text-void" : "bg-void text-slate-200 hover:bg-white/10"
+            }">
+              ${isSelected ? "● Sedang Aktif" : "▶ Jalankan Simulasi"}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function loadPhetSimulation(simId) {
+      const sim = PHET_SIMULATIONS.find(s => s.id === simId) || PHET_SIMULATIONS[0];
+      activeSimId = sim.id;
+      document.getElementById("active-sim-title").textContent = `${sim.indoTitle} (${sim.title})`;
+      document.getElementById("active-sim-guide").textContent = sim.guide;
+      document.getElementById("active-sim-external").href = sim.url;
+      document.getElementById("phet-iframe").src = sim.url;
+      renderPhetGrid();
+      document.getElementById("phet-stage-container").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function toggleSimFullscreen() {
+      const wrapper = document.getElementById("phet-iframe-wrapper");
+      if (!document.fullscreenElement) {
+        wrapper.requestFullscreen().catch(() => {
+          showToast("Gunakan tombol 'Buka Tab Baru' jika layar penuh dibatasi browser.", "ℹ️");
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    /* ==========================================================================
+       8. MENU 3: TUGAS (ROLE-BASED: SISWA UPLOAD VS GURU TAMBAH TUGAS)
+       ========================================================================== */
+    function renderTugasSection() {
+      const isGuru = currentUser && currentUser.role === "guru";
+      const teacherPanel = document.getElementById("teacher-add-tugas-panel");
+      const submissionsPanel = document.getElementById("teacher-submissions-panel");
+      const rolePill = document.getElementById("tugas-role-pill");
+      const roleSubtitle = document.getElementById("tugas-role-subtitle");
+
+      if (isGuru) {
+        teacherPanel.classList.remove("hidden");
+        submissionsPanel.classList.remove("hidden");
+        rolePill.textContent = isUserMainAdmin(currentUser) ? "👑 Mode Admin Utama & Guru" : "👨‍🏫 Mode Guru (Tambah Tugas)";
+        roleSubtitle.textContent = "Tambahkan tugas baru untuk siswa dan pantau status pengumpulan jawaban di bawah ini.";
+      } else {
+        teacherPanel.classList.add("hidden");
+        submissionsPanel.classList.add("hidden");
+        rolePill.textContent = "🎓 Mode Siswa (Upload Jawaban)";
+        roleSubtitle.textContent = "Lihat daftar tugas dari guru dan unggah hasil pekerjaan Anda melalui formulir di bawah tiap tugas.";
+      }
+
+      const container = document.getElementById("tugas-list-container");
+      container.innerHTML = tugasList.map((t, index) => {
+        const mySub = studentSubmissions.find(s => s.tugasId === t.id && s.studentUsername === currentUser.username);
+
+        return `
+          <div class="bg-surface border border-white/10 rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-extrabold">Tugas #${index + 1}</span>
+                <span class="text-[11px] font-bold text-amber-300">⏰ ${t.deadline}</span>
+              </div>
+              <h3 class="font-display font-black text-lg text-white">${t.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${t.desc}</p>
+              <div class="text-[11px] text-slate-400">Oleh: <span class="text-slate-200 font-semibold">${t.teacher}</span></div>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 space-y-3">
+              ${t.link ? `
+                <a href="${t.link}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 text-xs font-extrabold transition">
+                  🔗 Buka Tautan Referensi / Pengumpulan Tugas ↗
+                </a>
+              ` : ""}
+
+              ${!isGuru ? `
+                <form onsubmit="handleStudentSubmitTugas(event, '${t.id}')" class="p-3.5 rounded-2xl bg-void border border-white/10 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-limeNeon">📤 Upload Pengumpulan Jawaban</span>
+                    ${mySub ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">✓ Terkumpul</span>` : ""}
+                  </div>
+                  <input type="file" id="file-sub-${t.id}" class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-surfaceElevated file:text-white file:font-bold">
+                  <input type="text" id="note-sub-${t.id}" required placeholder="Tulis link Google Drive atau ringkasan jawaban..."
+                    value="${mySub ? mySub.note : ""}"
+                    class="w-full px-3 py-2 rounded-xl bg-surface border border-white/10 text-xs text-white focus:border-limeNeon focus:outline-none">
+                  <button type="submit" class="w-full py-2.5 rounded-xl btn-lime text-xs font-extrabold cursor-pointer">
+                    ${mySub ? "Perbarui Pengumpulan Tugas" : "Kirim Jawaban Tugas"}
+                  </button>
+                </form>
+              ` : `
+                <div class="flex items-center justify-between text-xs text-slate-400 bg-void px-3.5 py-2.5 rounded-xl">
+                  <span>Total Siswa Mengumpulkan: <strong class="text-limeNeon">${studentSubmissions.filter(s => s.tugasId === t.id).length}</strong></span>
+                  <button onclick="deleteTugas('${t.id}')" class="text-rose-400 hover:underline font-bold cursor-pointer">Hapus Tugas</button>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (isGuru) renderSubmissionsRecap();
+    }
+
+    function handleAddTugas(e) {
+      e.preventDefault();
+      const title = document.getElementById("new-tugas-title").value.trim();
+      const deadline = document.getElementById("new-tugas-deadline").value.trim();
+      const desc = document.getElementById("new-tugas-desc").value.trim();
+      const link = document.getElementById("new-tugas-link").value.trim();
+
+      tugasList.unshift({
+        id: "tgs-" + Date.now(),
+        title,
+        deadline,
+        desc,
+        link,
+        teacher: currentUser.fullname
+      });
+      saveStore("otrik_tugas", tugasList);
+      e.target.reset();
+      renderTugasSection();
+      updateAdminIndicators();
+      showToast("Tugas baru berhasil dipublikasikan ke siswa!", "📢");
+    }
+
+    function deleteTugas(id) {
+      tugasList = tugasList.filter(t => t.id !== id);
+      saveStore("otrik_tugas", tugasList);
+      renderTugasSection();
+      updateAdminIndicators();
+      showToast("Tugas dihapus.", "🗑️");
+    }
+
+    function handleStudentSubmitTugas(e, tugasId) {
+      e.preventDefault();
+      const fileInput = document.getElementById(`file-sub-${tugasId}`);
+      const note = document.getElementById(`note-sub-${tugasId}`).value.trim();
+      const fileName = fileInput.files && fileInput.files[0] ? fileInput.files[0].name : "Lampiran Tautan / Teks";
+      const tugasObj = tugasList.find(t => t.id === tugasId);
+
+      const existingIdx = studentSubmissions.findIndex(s => s.tugasId === tugasId && s.studentUsername === currentUser.username);
+      const record = {
+        tugasId,
+        tugasTitle: tugasObj ? tugasObj.title : "Tugas",
+        studentName: currentUser.fullname,
+        studentUsername: currentUser.username,
+        studentClass: currentUser.identity,
+        fileName,
+        note,
+        submittedAt: new Date().toLocaleString("id-ID")
+      };
+
+      if (existingIdx >= 0) studentSubmissions[existingIdx] = record;
+      else studentSubmissions.unshift(record);
+
+      saveStore("otrik_submissions", studentSubmissions);
+      renderTugasSection();
+      showToast("Jawaban tugas berhasil diunggah!", "✅");
+    }
+
+    function renderSubmissionsRecap() {
+      const wrapper = document.getElementById("submissions-table-wrapper");
+      if (studentSubmissions.length === 0) {
+        wrapper.innerHTML = `<p class="text-xs text-slate-400 py-3">Belum ada siswa yang mengumpulkan jawaban tugas.</p>`;
+        return;
+      }
+      wrapper.innerHTML = `
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-white/10 text-slate-400 uppercase">
+              <th class="py-2.5 px-3">Nama Siswa</th>
+              <th class="py-2.5 px-3">Kelas</th>
+              <th class="py-2.5 px-3">Tugas</th>
+              <th class="py-2.5 px-3">File / Jawaban</th>
+              <th class="py-2.5 px-3">Waktu</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            ${studentSubmissions.map(s => `
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-white">${s.studentName}</td>
+                <td class="py-2.5 px-3 text-cyan-300">${s.studentClass}</td>
+                <td class="py-2.5 px-3 text-slate-300">${s.tugasTitle}</td>
+                <td class="py-2.5 px-3 text-limeNeon font-semibold">${s.fileName} — <span class="text-slate-300 font-normal">${s.note}</span></td>
+                <td class="py-2.5 px-3 text-slate-400">${s.submittedAt}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    /* ==========================================================================
+       9. MENU 4: UJIAN PAS + STRICT ANTI-CHEAT EXAM LOCKDOWN
+       ========================================================================== */
+    let examSessionActive = false;
+    let examTimerInterval = null;
+    let examSecondsRemaining = 45 * 60;
+    let cheatViolationsCount = 0;
+
+    function renderUjianSection() {
+      const isGuru = currentUser && currentUser.role === "guru";
+      const teacherPanel = document.getElementById("teacher-ujian-panel");
+      const studentLobby = document.getElementById("student-ujian-lobby");
+
+      if (isGuru) {
+        teacherPanel.classList.remove("hidden");
+        studentLobby.classList.add("hidden");
+        document.getElementById("ujian-header-desc").textContent = "Kelola soal Penilaian Akhir Semester (Quiz atau HTML5) dan pantau hasil ujian siswa.";
+        renderTeacherExamBank();
+      } else {
+        teacherPanel.classList.add("hidden");
+        studentLobby.classList.remove("hidden");
+        document.getElementById("ujian-header-desc").textContent = "Pilih paket ujian di bawah. Layar akan terkunci otomatis selama ujian berlangsung.";
+        document.getElementById("lobby-exam-title").textContent = examMeta.title;
+        document.getElementById("lobby-q-count").textContent = `${quizQuestions.length} Soal • ${examMeta.duration} Menit`;
+        document.getElementById("lobby-html5-title").textContent = uploadedHtml5Exam.title;
+      }
+    }
+
+    function switchExamUploadMode(mode) {
+      const formQuiz = document.getElementById("form-upload-quiz");
+      const formHtml5 = document.getElementById("form-upload-html5");
+      const btnQuiz = document.getElementById("btn-mode-quiz");
+      const btnHtml5 = document.getElementById("btn-mode-html5");
+
+      if (mode === "quiz") {
+        formQuiz.classList.remove("hidden");
+        formHtml5.classList.add("hidden");
+        btnQuiz.className = "px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-limeNeon text-void cursor-pointer";
+        btnHtml5.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer";
+      } else {
+        formQuiz.classList.add("hidden");
+        formHtml5.classList.remove("hidden");
+        btnHtml5.className = "px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-limeNeon text-void cursor-pointer";
+        btnQuiz.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer";
+      }
+    }
+
+    function handleAddQuizQuestion(e) {
+      e.preventDefault();
+      examMeta.title = document.getElementById("quiz-exam-title").value.trim();
+      examMeta.duration = parseInt(document.getElementById("quiz-exam-duration").value) || 45;
+      saveStore("otrik_exam_meta", examMeta);
+
+      const qText = document.getElementById("new-q-text").value.trim();
+      const opts = [
+        document.getElementById("new-q-opt0").value.trim(),
+        document.getElementById("new-q-opt1").value.trim(),
+        document.getElementById("new-q-opt2").value.trim(),
+        document.getElementById("new-q-opt3").value.trim()
+      ];
+      const ans = parseInt(document.getElementById("new-q-answer").value);
+
+      quizQuestions.push({
+        id: "q-" + Date.now(),
+        question: qText,
+        options: opts,
+        answer: ans
+      });
+      saveStore("otrik_quiz_questions", quizQuestions);
+
+      document.getElementById("new-q-text").value = "";
+      document.getElementById("new-q-opt0").value = "";
+      document.getElementById("new-q-opt1").value = "";
+      document.getElementById("new-q-opt2").value = "";
+      document.getElementById("new-q-opt3").value = "";
+
+      renderTeacherExamBank();
+      showToast("Soal ujian berhasil ditambahkan!", "✅");
+    }
+
+    function readHtml5File(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        document.getElementById("html5-code-textarea").value = evt.target.result;
+        showToast("File HTML5 berhasil dimuat ke editor!", "📄");
+      };
+      reader.readAsText(file);
+    }
+
+    function handleUploadHtml5Exam(e) {
+      e.preventDefault();
+      const title = document.getElementById("html5-exam-title").value.trim();
+      const code = document.getElementById("html5-code-textarea").value.trim();
+      if (!code) {
+        showToast("Unggah file .html atau tempel kode HTML5 terlebih dahulu.", "⚠️");
+        return;
+      }
+      uploadedHtml5Exam = { title, code };
+      saveStore("otrik_html5_exam", uploadedHtml5Exam);
+      showToast("Ujian HTML5 berhasil diterbitkan untuk siswa!", "🚀");
+    }
+
+    function renderTeacherExamBank() {
+      document.getElementById("teacher-q-count").textContent = quizQuestions.length;
+      const qList = document.getElementById("teacher-question-list");
+      qList.innerHTML = quizQuestions.map((q, idx) => `
+        <div class="p-3 rounded-xl bg-void border border-white/10 text-xs space-y-1">
+          <div class="flex justify-between items-start gap-2">
+            <span class="font-bold text-white">${idx + 1}. ${q.question}</span>
+            <button onclick="deleteQuizQuestion('${q.id}')" class="text-rose-400 hover:underline shrink-0 cursor-pointer">Hapus</button>
+          </div>
+          <div class="text-[11px] text-limeNeon">Kunci: ${["A", "B", "C", "D"][q.answer]}. ${q.options[q.answer]}</div>
+        </div>
+      `).join("");
+
+      const resList = document.getElementById("teacher-exam-results");
+      if (examResults.length === 0) {
+        resList.innerHTML = `<p class="text-xs text-slate-400">Belum ada siswa yang menyelesaikan ujian PAS.</p>`;
+      } else {
+        resList.innerHTML = examResults.map(r => `
+          <div class="p-3 rounded-xl bg-void border border-white/10 flex items-center justify-between text-xs">
+            <div>
+              <div class="font-extrabold text-white">${r.studentName} <span class="text-cyan-300">(${r.studentClass})</span></div>
+              <div class="text-[11px] text-slate-400">${r.examType} • Pelanggaran Tab: <span class="${r.violations > 0 ? "text-rose-400 font-bold" : "text-emerald-400"}">${r.violations}x</span></div>
+            </div>
+            <div class="text-right">
+              <div class="font-display font-black text-lg text-limeNeon">${r.score}</div>
+              <div class="text-[10px] text-slate-500">${r.date}</div>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function deleteQuizQuestion(id) {
+      if (quizQuestions.length <= 1) {
+        showToast("Minimal harus tersedia 1 soal ujian.", "⚠️");
+        return;
+      }
+      quizQuestions = quizQuestions.filter(q => q.id !== id);
+      saveStore("otrik_quiz_questions", quizQuestions);
+      renderTeacherExamBank();
+    }
+
+    /* ---------------- LOCKED EXAM SESSION & ANTI-CHEAT GUARD ---------------- */
+    function startLockedExam(type) {
+      examSessionActive = true;
+      cheatViolationsCount = 0;
+      examSecondsRemaining = (examMeta.duration || 45) * 60;
+
+      document.getElementById("cheat-counter-display").textContent = "0/3";
+      document.getElementById("locked-exam-overlay").classList.remove("hidden");
+
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+
+      const body = document.getElementById("locked-exam-body");
+      if (type === "quiz") {
+        document.getElementById("active-exam-header-title").textContent = examMeta.title;
+        body.innerHTML = `
+          <form id="active-quiz-form" onsubmit="submitLockedQuizExam(event)" class="space-y-5 pb-12">
+            <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200">
+              <strong>Mode Ujian Terkunci Aktif:</strong> Jawablah seluruh pertanyaan di bawah ini dengan teliti. Jangan berpindah tab atau membuka aplikasi lain!
+            </div>
+            ${quizQuestions.map((q, idx) => `
+              <div class="bg-surface border border-white/10 rounded-2xl p-5 space-y-3">
+                <div class="font-display font-extrabold text-sm sm:text-base text-white">
+                  <span class="text-limeNeon mr-1.5">${idx + 1}.</span> ${q.question}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${q.options.map((opt, oIdx) => `
+                    <label class="cursor-pointer">
+                      <input type="radio" name="exam_q_${q.id}" value="${oIdx}" class="peer hidden">
+                      <div class="p-3 rounded-xl bg-void border border-white/10 peer-checked:border-limeNeon peer-checked:bg-limeNeon/15 text-xs sm:text-sm text-slate-200 peer-checked:text-white font-semibold transition">
+                        <span class="font-black text-limeNeon mr-2">${["A", "B", "C", "D"][oIdx]}.</span> ${opt}
+                      </div>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+            `).join("")}
+
+            <div class="flex justify-end pt-2">
+              <button type="submit" class="px-7 py-3.5 rounded-2xl btn-lime text-sm font-display uppercase tracking-wider cursor-pointer">
+                ✅ Selesai & Kumpulkan Jawaban
+              </button>
+            </div>
+          </form>
+        `;
+      } else {
+        document.getElementById("active-exam-header-title").textContent = uploadedHtml5Exam.title;
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="w-full h-[70vh] rounded-2xl overflow-hidden border border-white/15 bg-white">
+              <iframe id="locked-html5-iframe" sandbox="allow-scripts allow-forms" class="w-full h-full border-0"></iframe>
+            </div>
+            <div class="flex justify-end">
+              <button onclick="finishHtml5LockedExam()" class="px-6 py-3 rounded-xl btn-lime text-xs sm:text-sm font-extrabold cursor-pointer">
+                ✅ Selesai Mengerjakan Ujian HTML5
+              </button>
+            </div>
+          </div>
+        `;
+        const iframe = document.getElementById("locked-html5-iframe");
+        iframe.srcdoc = uploadedHtml5Exam.code;
+      }
+
+      clearInterval(examTimerInterval);
+      updateExamTimerUI();
+      examTimerInterval = setInterval(() => {
+        examSecondsRemaining--;
+        updateExamTimerUI();
+        if (examSecondsRemaining <= 0) {
+          clearInterval(examTimerInterval);
+          submitLockedQuizExam(null, true);
+        }
+      }, 1000);
+    }
+
+    function updateExamTimerUI() {
+      const mins = Math.floor(Math.max(0, examSecondsRemaining) / 60);
+      const secs = Math.max(0, examSecondsRemaining) % 60;
+      document.getElementById("exam-timer-display").textContent =
+        `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function triggerAntiCheatViolation(reasonText) {
+      if (!examSessionActive) return;
+      cheatViolationsCount++;
+      document.getElementById("cheat-counter-display").textContent = `${cheatViolationsCount}/3`;
+      document.getElementById("modal-violation-num").textContent = cheatViolationsCount;
+      document.getElementById("anticheat-warning-msg").innerHTML =
+        `<strong>PERINGATAN!</strong> ${reasonText}<br><br>Anda dilarang membuka aplikasi atau laman website lain selama mengerjakan soal ujian di <strong>O-Trik</strong>, kecuali telah selesai mengerjakan atau menekan tombol <strong>Keluar Ujian</strong>.`;
+      document.getElementById("anticheat-warning-modal").classList.remove("hidden");
+
+      if (cheatViolationsCount >= 3) {
+        setTimeout(() => {
+          dismissAntiCheatModal();
+          submitLockedQuizExam(null, true);
+          showToast("Ujian dihentikan otomatis karena melebihi batas 3x pelanggaran!", "🚨");
+        }, 1800);
+      }
+    }
+
+    function dismissAntiCheatModal() {
+      document.getElementById("anticheat-warning-modal").classList.add("hidden");
+      if (examSessionActive && document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (examSessionActive && document.hidden) {
+        triggerAntiCheatViolation("Anda terdeteksi meninggalkan tab atau membuka aplikasi/laman lain!");
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (examSessionActive) {
+        const activeEl = document.activeElement;
+        if (activeEl && activeEl.id === "locked-html5-iframe") return;
+        triggerAntiCheatViolation("Fokus jendela ujian terlepas! Dilarang membuka aplikasi atau website lain saat ujian berlangsung.");
+      }
+    });
+
+    document.addEventListener("contextmenu", (e) => {
+      if (examSessionActive) e.preventDefault();
+    });
+
+    function requestExitLockedExam() {
+      document.getElementById("exit-exam-modal").classList.remove("hidden");
+    }
+
+    function closeExitExamModal() {
+      document.getElementById("exit-exam-modal").classList.add("hidden");
+    }
+
+    function confirmExitLockedExam() {
+      closeExitExamModal();
+      endLockedExamCleanup();
+      showToast("Anda telah keluar dari sesi ujian.", "ℹ️");
+    }
+
+    function submitLockedQuizExam(e, forced = false) {
+      if (e) e.preventDefault();
+      let correct = 0;
+      quizQuestions.forEach(q => {
+        const selected = document.querySelector(`input[name="exam_q_${q.id}"]:checked`);
+        if (selected && parseInt(selected.value) === q.answer) {
+          correct++;
+        }
+      });
+
+      const score = Math.round((correct / quizQuestions.length) * 100);
+      examResults.unshift({
+        studentName: currentUser.fullname,
+        studentClass: currentUser.identity,
+        examType: examMeta.title,
+        score: `${score} / 100`,
+        violations: cheatViolationsCount,
+        date: new Date().toLocaleString("id-ID")
+      });
+      saveStore("otrik_exam_results", examResults);
+
+      endLockedExamCleanup();
+      showToast(
+        forced
+          ? `Waktu/batas pelanggaran habis! Skor Anda: ${score}/100`
+          : `Ujian selesai! Jawaban benar: ${correct}/${quizQuestions.length} • Nilai Anda: ${score}/100`,
+        "🎉"
+      );
+    }
+
+    function finishHtml5LockedExam() {
+      examResults.unshift({
+        studentName: currentUser.fullname,
+        studentClass: currentUser.identity,
+        examType: uploadedHtml5Exam.title,
+        score: "Selesai (HTML5)",
+        violations: cheatViolationsCount,
+        date: new Date().toLocaleString("id-ID")
+      });
+      saveStore("otrik_exam_results", examResults);
+      endLockedExamCleanup();
+      showToast("Ujian HTML5 telah selesai dan tercatat!", "✅");
+    }
+
+    function endLockedExamCleanup() {
+      examSessionActive = false;
+      clearInterval(examTimerInterval);
+      document.getElementById("locked-exam-overlay").classList.add("hidden");
+      document.getElementById("anticheat-warning-modal").classList.add("hidden");
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    /* ==========================================================================
+       10. MENU 5: KOMUNITAS WHATSAPP
+       ========================================================================== */
+    function renderKomunitasSection() {
+      const isGuru = currentUser && currentUser.role === "guru";
+      const teacherWa = document.getElementById("teacher-wa-panel");
+      if (isGuru) teacherWa.classList.remove("hidden");
+      else teacherWa.classList.add("hidden");
+
+      const grid = document.getElementById("wa-groups-grid");
+      grid.innerHTML = waGroups.map(g => `
+        <div class="bento-card bg-surface border border-white/10 rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-[#25D366]/15 text-[#25D366] text-xs font-extrabold">WhatsApp Group</span>
+              <span class="text-xs font-bold text-slate-400">${g.members || "Grup Kelas"}</span>
+            </div>
+            <h3 class="font-display font-black text-lg text-white mb-2">${g.name}</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6">${g.desc || "Grup diskusi pembelajaran Dasar Listrik O-Trik."}</p>
+          </div>
+          <div class="space-y-2">
+            <a href="${g.url}" target="_blank" rel="noopener noreferrer"
+              class="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#2EE574] text-void font-display font-black text-xs sm:text-sm text-center flex items-center justify-center gap-2 transition shadow-lg shadow-[#25D366]/20">
+              <span>💬</span> Gabung Grup WhatsApp ↗
+            </a>
+            <button type="button" onclick="copyWaGroupLink('${g.url}')"
+              class="w-full py-2.5 rounded-xl bg-void hover:bg-surfaceElevated border border-white/10 text-xs font-bold text-slate-300 flex items-center justify-center gap-1.5 transition cursor-pointer">
+              <span>📋</span> Salin Tautan Grup
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function copyWaGroupLink(url) {
+      const tempInput = document.createElement("input");
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      showToast("Tautan grup WhatsApp berhasil disalin!", "📋");
+    }
+
+    function handleAddWaGroup(e) {
+      e.preventDefault();
+      const name = document.getElementById("wa-group-name").value.trim();
+      const url = document.getElementById("wa-group-url").value.trim();
+      waGroups.push({
+        id: "wa-" + Date.now(),
+        name,
+        desc: "Grup diskusi kelas Dasar Listrik & Elektronika O-Trik.",
+        members: "Grup Kelas",
+        url
+      });
+      saveStore("otrik_wa_groups", waGroups);
+      e.target.reset();
+      renderKomunitasSection();
+      showToast("Tautan grup WhatsApp berhasil ditambahkan!", "💬");
+    }
+
+    /* ==========================================================================
+       11. TOAST UTILITY & BOOTSTRAP ON LOAD
+       ========================================================================== */
+    let toastTimeout = null;
+    function showToast(text, icon = "⚡") {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-text").textContent = text;
+      document.getElementById("toast-icon").textContent = icon;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3600);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (currentUser) {
+        // Re-sync currentUser against registeredUsers to reflect latest status
+        const latest = registeredUsers.find(u => u.username === currentUser.username && u.role === currentUser.role);
+        if (!latest || (latest.role === "guru" && latest.status !== "approved" && !isUserMainAdmin(latest))) {
+          logoutUser();
+          return;
+        }
+        currentUser = latest;
+        document.getElementById("auth-view").classList.add("hidden");
+        document.getElementById("app-shell").classList.remove("hidden");
+        initializeAppForUser();
+      }
+    });
+  </script>
+</body>
+</html>
